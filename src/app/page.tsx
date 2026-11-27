@@ -29,6 +29,8 @@ import {
   Film,
   Volume2,
   VolumeX,
+  Menu,
+  X,
   type LucideIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -185,6 +187,7 @@ export default function SayWithLandingPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isPlayingHero, setIsPlayingHero] = useState<boolean>(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   // Full Screen Template Preview Lightbox Modal
   const [fullScreenTemplate, setFullScreenTemplate] = useState<TemplateItem | null>(null);
@@ -248,28 +251,28 @@ export default function SayWithLandingPage() {
   const customDesign = ((siteConfig as Record<string, unknown>).customDesign ||
     (siteConfigDefault as Record<string, unknown>).customDesign) as
     | {
-        bannerImageUrl?: string;
-        badge?: string;
-        title?: string;
-        subtitle?: string;
-        description?: string;
-        features?: string[];
-        ctaText?: string;
-      }
+      bannerImageUrl?: string;
+      badge?: string;
+      title?: string;
+      subtitle?: string;
+      description?: string;
+      features?: string[];
+      ctaText?: string;
+    }
     | undefined;
   const partner = ((siteConfig as Record<string, unknown>).partner ||
     (siteConfigDefault as Record<string, unknown>).partner) as
     | {
-        enabled?: boolean;
-        name?: string;
-        subtext?: string;
-        logoUrl?: string;
-        badgeText?: string;
-        tagline?: string;
-        location?: string;
-        phone?: string;
-        description?: string;
-      }
+      enabled?: boolean;
+      name?: string;
+      subtext?: string;
+      logoUrl?: string;
+      badgeText?: string;
+      tagline?: string;
+      location?: string;
+      phone?: string;
+      description?: string;
+    }
     | undefined;
 
   // Direct link generator to configured messaging platform (e.g. Messenger, WhatsApp, or Instagram)
@@ -285,8 +288,8 @@ export default function SayWithLandingPage() {
       const text = template
         ? `Hi SayWith! I want to order a custom digital presence with Template #${template.num} (${template.name}).`
         : useCaseName
-        ? `Hi SayWith! I want to order a custom digital presence for ${useCaseName}.`
-        : "Hi SayWith! I want to inquire about ordering a custom digital presence.";
+          ? `Hi SayWith! I want to order a custom digital presence for ${useCaseName}.`
+          : "Hi SayWith! I want to inquire about ordering a custom digital presence.";
       const separator = directUrl.includes("?") ? "&" : "?";
       return `${directUrl}${separator}text=${encodeURIComponent(text)}`;
     }
@@ -297,29 +300,29 @@ export default function SayWithLandingPage() {
   return (
     <div className="bg-background text-foreground antialiased selection:bg-primary selection:text-white" suppressHydrationWarning>
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border/50">
-        <nav className="container mx-auto flex items-center justify-between p-4 px-6">
-          <div className="flex items-center gap-2.5 sm:gap-3.5">
-            <Link href="/" className="flex items-center gap-2.5 text-2xl font-bold text-primary group">
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/50">
+        <nav className="container mx-auto flex items-center justify-between p-3 sm:p-4 px-4 sm:px-6">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link href="/" className="flex items-center gap-2 font-bold text-primary group shrink-0">
               <Image
                 src="/icons/icon-192x192.png"
                 alt="SayWith Logo"
-                width={34}
-                height={34}
+                width={30}
+                height={30}
                 priority
                 className="rounded-lg group-hover:scale-105 transition-transform"
               />
-              <span className="tracking-tight text-foreground font-headline text-xl sm:text-2xl">
+              <span className="tracking-tight text-foreground font-headline text-lg sm:text-2xl">
                 Say<span className="text-primary">With</span>
               </span>
             </Link>
 
             {partner?.enabled && partner?.name && (
-              <div className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-border/60">
-                <span className="text-xs font-bold text-muted-foreground/60 select-none hidden xs:inline">×</span>
-                <div className="flex items-center gap-1.5 sm:gap-2" title={`${partner.name} ${partner.subtext ? `(${partner.subtext})` : ""}`}>
+              <div className="flex items-center gap-1.5 sm:gap-2 pl-2 sm:pl-3 border-l border-border/60">
+                <span className="text-xs font-bold text-muted-foreground/60 select-none">×</span>
+                <div className="flex items-center gap-1.5" title={`${partner.name} ${partner.subtext ? `(${partner.subtext})` : ""}`}>
                   {partner.logoUrl && (
-                    <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden ring-1 ring-border/80 shadow-xs shrink-0 bg-secondary/50">
+                    <div className="relative w-6 h-6 sm:w-8 sm:h-8 rounded-full overflow-hidden ring-1 ring-border/80 shadow-xs shrink-0 bg-secondary/50">
                       <Image
                         src={partner.logoUrl}
                         alt={`${partner.name} Logo`}
@@ -329,12 +332,12 @@ export default function SayWithLandingPage() {
                       />
                     </div>
                   )}
-                  <div className="flex flex-col leading-tight">
+                  <div className="hidden min-[420px]:flex flex-col leading-tight">
                     <span className="text-xs sm:text-sm font-bold text-foreground tracking-tight whitespace-nowrap">
                       {partner.name}
                     </span>
                     {partner.subtext && (
-                      <span className="text-[9px] sm:text-[10px] text-pink-400 font-semibold tracking-wide uppercase leading-none">
+                      <span className="text-[9px] sm:text-[10px] text-pink-400 font-semibold tracking-wide uppercase leading-none hidden sm:inline">
                         {partner.subtext}
                       </span>
                     )}
@@ -344,31 +347,26 @@ export default function SayWithLandingPage() {
             )}
           </div>
 
-          <div className="hidden lg:flex items-center gap-5 text-sm font-medium">
-            <a href="#how-it-works" className="hover:text-primary transition-colors">How It Works</a>
-            <a href="#nfc-feature" className="hover:text-cyan-400 transition-colors flex items-center gap-1 font-semibold text-cyan-400">
-              <Radio className="w-3.5 h-3.5 animate-pulse" />
-              NFC Tap
-            </a>
-            <a href="#mockups" className="hover:text-primary transition-colors">Examples & Mockups</a>
-            <Link href="/templates" className="hover:text-primary transition-colors font-semibold text-primary">
+          {/* Desktop Navigation Links - Curated Core Links */}
+          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+            <Link
+              href="/templates"
+              className="hover:text-primary transition-colors flex items-center gap-1.5 font-semibold text-primary"
+            >
+              <Eye className="w-4 h-4" />
               50+ Templates
             </Link>
-            <a href="#custom-service" className="hover:text-primary transition-colors flex items-center gap-1 font-semibold text-primary">
-              <Sparkles className="w-3.5 h-3.5" />
+            <a href="#how-it-works" className="hover:text-primary transition-colors">
+              How It Works
+            </a>
+            <a href="#custom-service" className="hover:text-primary transition-colors flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-primary" />
               Custom Design
             </a>
-            <a href="#use-cases" className="hover:text-primary transition-colors">Use Cases</a>
-            <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Link href="/templates">
-              <Button variant="ghost" size="sm" className="hidden sm:inline-flex gap-2">
-                <Eye className="w-4 h-4 text-primary" />
-                50+ Templates
-              </Button>
-            </Link>
+          {/* Right Actions */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <a
               href={getOrderLink()}
               target="_blank"
@@ -376,14 +374,88 @@ export default function SayWithLandingPage() {
             >
               <Button
                 size="sm"
-                className="gap-2 shadow-lg shadow-primary/20"
+                className="gap-1.5 sm:gap-2 shadow-lg shadow-primary/20 text-xs sm:text-sm px-2.5 sm:px-4 py-1.5 sm:py-2 h-8 sm:h-9"
               >
-                <MessageCircle className="w-4 h-4" />
-                {ordering?.buttonLabel || "Contact to Order"}
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span className="hidden min-[380px]:inline">{ordering?.buttonLabel || "Contact to Order"}</span>
+                <span className="min-[380px]:hidden">Order</span>
               </Button>
             </a>
+
+            {/* Mobile Menu Hamburger Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </nav>
+
+        {/* Mobile Navigation Dropdown Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-border/50 bg-background/98 backdrop-blur-xl px-4 py-4 space-y-3 shadow-2xl animate-in slide-in-from-top-2 duration-200">
+            <div className="flex flex-col space-y-1">
+              <Link
+                href="/templates"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-2.5 rounded-xl hover:bg-secondary font-semibold text-primary transition-colors text-sm"
+              >
+                <span className="flex items-center gap-2.5">
+                  <Eye className="w-4 h-4 text-primary" />
+                  50+ Keepsake Templates
+                </span>
+                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary">
+                  Browse
+                </span>
+              </Link>
+
+              <a
+                href="#how-it-works"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-secondary text-foreground hover:text-primary transition-colors text-sm"
+              >
+                <Radio className="w-4 h-4 text-cyan-400" />
+                <span>How It Works & NFC Tap</span>
+              </a>
+
+              <a
+                href="#custom-service"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-secondary text-foreground hover:text-primary transition-colors text-sm"
+              >
+                <Sparkles className="w-4 h-4 text-primary" />
+                <span>Bespoke Custom Design</span>
+              </a>
+
+              <a
+                href="#mockups"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-secondary text-foreground hover:text-primary transition-colors text-sm"
+              >
+                <Gift className="w-4 h-4 text-amber-400" />
+                <span>Physical Keepsakes & Mockups</span>
+              </a>
+            </div>
+
+            {partner?.enabled && partner?.name && (
+              <div className="pt-3 border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground px-1">
+                <div className="flex items-center gap-2">
+                  {partner.logoUrl && (
+                    <img
+                      src={partner.logoUrl}
+                      alt={partner.name}
+                      className="w-5 h-5 rounded-full object-cover ring-1 ring-pink-400/50"
+                    />
+                  )}
+                  <span>Partner: <strong className="text-foreground">{partner.name}</strong></span>
+                </div>
+                {partner.phone && <span className="text-[11px] font-mono text-pink-300">{partner.phone}</span>}
+              </div>
+            )}
+          </div>
+        )}
       </header>
 
       <main>
@@ -577,7 +649,7 @@ export default function SayWithLandingPage() {
                       <div className="w-48 sm:w-56 h-64 rounded-3xl bg-gradient-to-b from-white/30 via-white/10 to-white/5 border-2 border-white/40 p-3 shadow-2xl backdrop-blur-md flex flex-col justify-between relative overflow-hidden transition-transform duration-300 group-hover:scale-105">
                         {/* Acrylic Gloss Reflection Highlight */}
                         <div className="absolute -top-12 -left-12 w-36 h-36 bg-gradient-to-br from-white/40 to-transparent rotate-45 rounded-full pointer-events-none"></div>
-                        
+
                         {/* Top: NFC Loop Indicator */}
                         <div className="flex justify-between items-center z-10">
                           <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/30 text-white border border-primary/40">
@@ -603,7 +675,7 @@ export default function SayWithLandingPage() {
                                 <Heart className="w-3.5 h-3.5 text-rose-300 fill-rose-300 animate-pulse" />
                                 <span className="text-[10px] font-semibold tracking-wide">Always Together</span>
                               </div>
-                              
+
                               {/* Golden NFC Antenna Coil Illustration */}
                               <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
                                 <div className="w-24 h-24 rounded-full border border-amber-300/80 flex items-center justify-center">
@@ -1381,7 +1453,7 @@ export default function SayWithLandingPage() {
 
                     <h3 className="text-2xl font-bold mt-4">{useCase.name}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{useCase.tagline}</p>
-                    
+
                     <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-background/80 border border-border text-xs font-medium text-foreground">
                       <Gift className="w-3.5 h-3.5 text-primary" />
                       <span>{useCase.format}</span>
@@ -1745,8 +1817,8 @@ export default function SayWithLandingPage() {
                   name === "messenger"
                     ? socials.messengerUrl
                     : name === "instagram"
-                    ? socials.instagramUrl
-                    : socials.facebookUrl || `https://${name}.com`;
+                      ? socials.instagramUrl
+                      : socials.facebookUrl || `https://${name}.com`;
                 return (
                   <a
                     key={name}

@@ -144,39 +144,40 @@ export default function TemplatesPage() {
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/50">
-        <nav className="container mx-auto flex items-center justify-between p-3 sm:p-4 px-4 sm:px-6 max-w-7xl">
-          <div className="flex items-center gap-3 sm:gap-6">
+        <nav className="container mx-auto flex items-center justify-between p-2.5 sm:p-4 px-3 sm:px-6 max-w-7xl">
+          <div className="flex items-center gap-2 sm:gap-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors py-1.5 px-2.5 rounded-lg hover:bg-secondary"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors py-1.5 px-2 sm:px-2.5 rounded-lg hover:bg-secondary shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Home</span>
+              <span className="hidden sm:inline">Back to Home</span>
+              <span className="sm:hidden">Home</span>
             </Link>
 
             <div className="h-4 w-px bg-border hidden sm:block" />
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <Link
                 href="/"
-                className="flex items-center gap-2 text-xl font-bold text-primary"
+                className="flex items-center gap-1.5 sm:gap-2 text-lg sm:text-xl font-bold text-primary shrink-0"
               >
                 <Image
                   src="/icons/icon-192x192.png"
                   alt="SayWith Logo"
-                  width={28}
-                  height={28}
+                  width={26}
+                  height={26}
                   priority
                   className="rounded-lg"
                 />
-                <span className="tracking-tight text-foreground font-headline hidden sm:inline">
+                <span className="tracking-tight text-foreground font-headline hidden min-[360px]:inline">
                   Say<span className="text-primary">With</span>
                 </span>
               </Link>
 
               {partner?.enabled && partner?.name && (
-                <div className="flex items-center gap-2 pl-2 border-l border-border/60">
-                  <span className="text-xs font-bold text-muted-foreground/60 select-none hidden xs:inline">×</span>
+                <div className="flex items-center gap-1.5 pl-1.5 sm:pl-2.5 border-l border-border/60">
+                  <span className="text-xs font-bold text-muted-foreground/60 select-none hidden min-[360px]:inline">×</span>
                   <div className="flex items-center gap-1.5" title={`${partner.name} ${partner.subtext ? `(${partner.subtext})` : ""}`}>
                     {partner.logoUrl && (
                       <div className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden ring-1 ring-border/80 shadow-xs shrink-0 bg-secondary/50">
@@ -189,7 +190,7 @@ export default function TemplatesPage() {
                         />
                       </div>
                     )}
-                    <div className="hidden xs:flex flex-col leading-tight">
+                    <div className="hidden md:flex flex-col leading-tight">
                       <span className="text-xs sm:text-sm font-bold text-foreground tracking-tight whitespace-nowrap">
                         {partner.name}
                       </span>
@@ -211,9 +212,10 @@ export default function TemplatesPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button size="sm" className="gap-2 shadow-lg shadow-primary/20 text-xs sm:text-sm">
-                <MessageCircle className="w-4 h-4" />
-                <span>Contact to Order</span>
+              <Button size="sm" className="gap-1.5 sm:gap-2 shadow-lg shadow-primary/20 text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 h-8 sm:h-9">
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span className="hidden min-[380px]:inline">Contact to Order</span>
+                <span className="min-[380px]:hidden">Order</span>
               </Button>
             </a>
           </div>
