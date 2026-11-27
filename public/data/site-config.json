@@ -14,6 +14,17 @@
     "musicSubtitle": "Synchronized music track",
     "letterText": "Every single day with you is a gift I never take for granted. Forever and always. ❤️"
   },
+  "partner": {
+    "enabled": true,
+    "name": "Prints & Craft",
+    "subtext": "by Rixi",
+    "logoUrl": "/images/partner-logo.jpg",
+    "badgeText": "Crafting & Keepsake Partner",
+    "tagline": "Handcrafted Physical Keepsakes & Custom Prints",
+    "location": "Villa Hermosa Norte, Maddela, Quirino",
+    "phone": "09771899301",
+    "description": "Physical acrylic keychains, premium prints, and personalized packaging handcrafted with love by Prints & Craft by Rixi."
+  },
   "ordering": {
     "directChatUrl": "https://messenger.com",
     "platformName": "Messenger",

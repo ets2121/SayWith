@@ -91,6 +91,19 @@ export default function TemplatesPage() {
   const socials = siteConfig.socials as
     | { messengerUrl?: string; whatsappUrl?: string }
     | undefined;
+  const partner = (siteConfig as Record<string, unknown>).partner as
+    | {
+        enabled?: boolean;
+        name?: string;
+        subtext?: string;
+        logoUrl?: string;
+        badgeText?: string;
+        tagline?: string;
+        location?: string;
+        phone?: string;
+        description?: string;
+      }
+    | undefined;
 
   const getOrderLink = (template?: TemplateItem) => {
     const directUrl =
@@ -143,22 +156,53 @@ export default function TemplatesPage() {
 
             <div className="h-4 w-px bg-border hidden sm:block" />
 
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-xl font-bold text-primary"
-            >
-              <Image
-                src="/icons/icon-192x192.png"
-                alt="SayWith Logo"
-                width={28}
-                height={28}
-                priority
-                className="rounded-lg"
-              />
-              <span className="tracking-tight text-foreground font-headline hidden sm:inline">
-                Say<span className="text-primary">With</span>
-              </span>
-            </Link>
+            <div className="flex items-center gap-2.5">
+              <Link
+                href="/"
+                className="flex items-center gap-2 text-xl font-bold text-primary"
+              >
+                <Image
+                  src="/icons/icon-192x192.png"
+                  alt="SayWith Logo"
+                  width={28}
+                  height={28}
+                  priority
+                  className="rounded-lg"
+                />
+                <span className="tracking-tight text-foreground font-headline hidden sm:inline">
+                  Say<span className="text-primary">With</span>
+                </span>
+              </Link>
+
+              {partner?.enabled && partner?.name && (
+                <div className="flex items-center gap-2 pl-2 border-l border-border/60">
+                  <span className="text-xs font-bold text-muted-foreground/60 select-none hidden xs:inline">×</span>
+                  <div className="flex items-center gap-1.5" title={`${partner.name} ${partner.subtext ? `(${partner.subtext})` : ""}`}>
+                    {partner.logoUrl && (
+                      <div className="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full overflow-hidden ring-1 ring-border/80 shadow-xs shrink-0 bg-secondary/50">
+                        <Image
+                          src={partner.logoUrl}
+                          alt={`${partner.name} Logo`}
+                          fill
+                          sizes="28px"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="hidden xs:flex flex-col leading-tight">
+                      <span className="text-xs sm:text-sm font-bold text-foreground tracking-tight whitespace-nowrap">
+                        {partner.name}
+                      </span>
+                      {partner.subtext && (
+                        <span className="text-[9px] text-pink-400 font-semibold tracking-wide uppercase leading-none">
+                          {partner.subtext}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -425,16 +469,33 @@ export default function TemplatesPage() {
       {/* Footer */}
       <footer className="bg-secondary/60 py-10 border-t border-border/50 mt-12">
         <div className="container mx-auto px-6 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/icons/icon-192x192.png"
-              alt="SayWith Logo"
-              width={24}
-              height={24}
-              className="rounded"
-            />
-            <span className="font-bold text-foreground">SayWith</span>
-            <span>— Smart NFC & QR Digital Presence Keepsakes</span>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2">
+              <Image
+                src="/icons/icon-192x192.png"
+                alt="SayWith Logo"
+                width={24}
+                height={24}
+                className="rounded"
+              />
+              <span className="font-bold text-foreground">SayWith</span>
+            </div>
+            {partner?.enabled && partner?.name && (
+              <div className="flex items-center gap-2 pl-2 border-l border-border/60">
+                <span className="text-xs text-muted-foreground/60 select-none">×</span>
+                {partner.logoUrl && (
+                  <Image
+                    src={partner.logoUrl}
+                    alt={partner.name}
+                    width={22}
+                    height={22}
+                    className="rounded-full object-cover ring-1 ring-border"
+                  />
+                )}
+                <span className="font-semibold text-foreground text-xs">{partner.name}</span>
+              </div>
+            )}
+            <span className="hidden md:inline">— Smart NFC & QR Digital Presence Keepsakes</span>
           </div>
           <div className="flex gap-4">
             <Link href="/" className="hover:text-primary transition-colors">

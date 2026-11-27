@@ -257,6 +257,20 @@ export default function SayWithLandingPage() {
         ctaText?: string;
       }
     | undefined;
+  const partner = ((siteConfig as Record<string, unknown>).partner ||
+    (siteConfigDefault as Record<string, unknown>).partner) as
+    | {
+        enabled?: boolean;
+        name?: string;
+        subtext?: string;
+        logoUrl?: string;
+        badgeText?: string;
+        tagline?: string;
+        location?: string;
+        phone?: string;
+        description?: string;
+      }
+    | undefined;
 
   // Direct link generator to configured messaging platform (e.g. Messenger, WhatsApp, or Instagram)
   const getOrderLink = (template?: TemplateItem, useCaseName?: string) => {
@@ -285,17 +299,50 @@ export default function SayWithLandingPage() {
       {/* Sticky Header */}
       <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border/50">
         <nav className="container mx-auto flex items-center justify-between p-4 px-6">
-          <Link href="/" className="flex items-center gap-3 text-2xl font-bold text-primary group">
-            <Image
-              src="/icons/icon-192x192.png"
-              alt="SayWith Logo"
-              width={34}
-              height={34}
-              priority
-              className="rounded-lg group-hover:scale-105 transition-transform"
-            />
-            <span className="tracking-tight text-foreground font-headline">Say<span className="text-primary">With</span></span>
-          </Link>
+          <div className="flex items-center gap-2.5 sm:gap-3.5">
+            <Link href="/" className="flex items-center gap-2.5 text-2xl font-bold text-primary group">
+              <Image
+                src="/icons/icon-192x192.png"
+                alt="SayWith Logo"
+                width={34}
+                height={34}
+                priority
+                className="rounded-lg group-hover:scale-105 transition-transform"
+              />
+              <span className="tracking-tight text-foreground font-headline text-xl sm:text-2xl">
+                Say<span className="text-primary">With</span>
+              </span>
+            </Link>
+
+            {partner?.enabled && partner?.name && (
+              <div className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-border/60">
+                <span className="text-xs font-bold text-muted-foreground/60 select-none hidden xs:inline">×</span>
+                <div className="flex items-center gap-1.5 sm:gap-2" title={`${partner.name} ${partner.subtext ? `(${partner.subtext})` : ""}`}>
+                  {partner.logoUrl && (
+                    <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden ring-1 ring-border/80 shadow-xs shrink-0 bg-secondary/50">
+                      <Image
+                        src={partner.logoUrl}
+                        alt={`${partner.name} Logo`}
+                        fill
+                        sizes="32px"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-col leading-tight">
+                    <span className="text-xs sm:text-sm font-bold text-foreground tracking-tight whitespace-nowrap">
+                      {partner.name}
+                    </span>
+                    {partner.subtext && (
+                      <span className="text-[9px] sm:text-[10px] text-pink-400 font-semibold tracking-wide uppercase leading-none">
+                        {partner.subtext}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
 
           <div className="hidden lg:flex items-center gap-5 text-sm font-medium">
             <a href="#how-it-works" className="hover:text-primary transition-colors">How It Works</a>
@@ -363,11 +410,29 @@ export default function SayWithLandingPage() {
 
           <div className="relative z-10 max-w-6xl mx-auto px-4 w-full">
             {/* Top Badge */}
-            <div className="flex justify-center">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs md:text-sm font-semibold mb-6 backdrop-blur-md shadow-md">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs md:text-sm font-semibold backdrop-blur-md shadow-md">
                 <Radio className="w-4 h-4 text-cyan-400 animate-pulse" />
                 <span>{hero.badgeText || "⚡ NFC Instant Tap & Styled QR Code Photo"}</span>
               </div>
+              {partner?.enabled && partner?.name && (
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-pink-500/40 text-slate-200 text-xs md:text-sm backdrop-blur-md shadow-md">
+                  {partner.logoUrl && (
+                    <img
+                      src={partner.logoUrl}
+                      alt={`${partner.name} Logo`}
+                      className="w-4 h-4 rounded-full object-cover ring-1 ring-pink-400/60"
+                    />
+                  )}
+                  <span className="text-muted-foreground text-xs">Crafted with</span>
+                  <span className="font-semibold text-pink-300">{partner.name}</span>
+                  {partner.subtext && (
+                    <span className="text-[10px] text-pink-400 font-semibold uppercase hidden sm:inline">
+                      {partner.subtext}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Main Headline */}
@@ -441,7 +506,7 @@ export default function SayWithLandingPage() {
                 <div className="absolute -top-24 -right-24 w-72 h-72 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
                 <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none"></div>
 
-                <div className="text-center mb-8">
+                <div className="text-center mb-6">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 text-primary-foreground text-xs font-semibold mb-2">
                     <Sparkles className="w-3.5 h-3.5 text-primary" />
                     <span>Example Real-World Application</span>
@@ -451,6 +516,51 @@ export default function SayWithLandingPage() {
                     Use your digital presence in an acrylic keychain with an NFC chip, or with your custom styled QR photo card
                   </p>
                 </div>
+
+                {/* Partner Keepsake Crafting Card */}
+                {partner?.enabled && partner?.name && (
+                  <div className="max-w-2xl mx-auto mb-8 rounded-2xl bg-gradient-to-r from-pink-950/40 via-purple-950/30 to-slate-900/60 border border-pink-500/30 p-4 px-5 flex flex-col sm:flex-row items-center gap-4 backdrop-blur-md shadow-lg">
+                    {partner.logoUrl && (
+                      <div className="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-pink-400/60 shrink-0 shadow-md">
+                        <Image
+                          src={partner.logoUrl}
+                          alt={`${partner.name} Logo`}
+                          fill
+                          sizes="56px"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="text-center sm:text-left flex-1">
+                      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <span className="text-sm font-bold text-white tracking-tight">{partner.name}</span>
+                        {partner.subtext && (
+                          <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                            {partner.subtext}
+                          </span>
+                        )}
+                        <span className="text-xs text-muted-foreground hidden md:inline">• {partner.badgeText || "Keepsake & Crafting Partner"}</span>
+                      </div>
+                      <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                        {partner.description || "Physical acrylic keychains, premium photo inserts, and gift packaging handcrafted with love."}
+                      </p>
+                      {(partner.location || partner.phone) && (
+                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 mt-2 text-[11px] text-pink-200/90 font-mono">
+                          {partner.location && (
+                            <span className="flex items-center gap-1">
+                              📍 <span>{partner.location}</span>
+                            </span>
+                          )}
+                          {partner.phone && (
+                            <span className="flex items-center gap-1">
+                              📞 <span>{partner.phone}</span>
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                   {/* Left Column: Physical Application Example Mockup */}
@@ -1593,10 +1703,29 @@ export default function SayWithLandingPage() {
       <footer className="bg-secondary/60 py-12 border-t border-border/50">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <Image src="/icons/icon-192x192.png" alt="SayWith Logo" width={32} height={32} className="rounded-lg" />
-              <span className="font-headline font-bold text-lg">SayWith</span>
-              <span className="text-xs text-muted-foreground">Digital Presence for Smart NFC & QR Keepsakes</span>
+            <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+              <div className="flex items-center gap-3">
+                <Image src="/icons/icon-192x192.png" alt="SayWith Logo" width={32} height={32} className="rounded-lg" />
+                <span className="font-headline font-bold text-lg">SayWith</span>
+              </div>
+              {partner?.enabled && partner?.name && (
+                <div className="flex items-center gap-2.5 sm:pl-4 sm:border-l sm:border-border/60">
+                  <span className="text-xs text-muted-foreground/60 select-none">×</span>
+                  {partner.logoUrl && (
+                    <Image
+                      src={partner.logoUrl}
+                      alt={partner.name}
+                      width={28}
+                      height={28}
+                      className="rounded-full object-cover ring-1 ring-border shrink-0"
+                    />
+                  )}
+                  <div className="text-left">
+                    <p className="text-xs font-bold leading-tight text-foreground">{partner.name}</p>
+                    {partner.subtext && <p className="text-[9px] text-pink-400 font-medium leading-none">{partner.subtext}</p>}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-5 text-sm text-muted-foreground">
@@ -1635,7 +1764,7 @@ export default function SayWithLandingPage() {
           </div>
 
           <div className="mt-8 pt-6 border-t border-border/40 text-center text-xs text-muted-foreground">
-            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> SayWith. All rights reserved. The digital presence provider for NFC tap & styled QR code photo memories.
+            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> SayWith {partner?.name ? `× ${partner.name}` : ""}. All rights reserved. The digital presence provider for NFC tap & styled QR code photo memories.
           </div>
         </div>
       </footer>
