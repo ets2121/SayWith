@@ -987,169 +987,169 @@ export default function SayWithLandingPage() {
         </section>
 
         {/* Examples of Physical Usage Section */}
-        <section id="mockups" className="py-20 bg-secondary/30 border-y border-border/50">
-          <div className="container mx-auto px-6 max-w-6xl">
-            <div className="text-center max-w-3xl mx-auto">
+        <section id="mockups" className="py-16 sm:py-20 bg-secondary/30 border-y border-border/50">
+          <div className="container mx-auto px-3 sm:px-6 max-w-6xl">
+            <div className="text-center max-w-3xl mx-auto px-2">
               <h2 className="text-xs uppercase tracking-widest text-primary font-semibold">Real-World Examples</h2>
-              <p className="text-3xl sm:text-4xl font-headline font-bold mt-2">Where You Can Use Your Digital Presence</p>
-              <p className="mt-3 text-muted-foreground">
+              <p className="text-2xl sm:text-4xl font-headline font-bold mt-2">Where You Can Use Your Digital Presence</p>
+              <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-muted-foreground">
                 We craft your digital story and custom styled QR photo. Here are the most popular ways customers bring it into the physical world using NFC or QR codes.
               </p>
             </div>
 
-            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-8 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {/* Mockup Card 1: Keychains & Bag Charms */}
-              <div className="bg-background rounded-2xl border border-border p-5 flex flex-col justify-between hover:border-primary/50 transition-all hover:shadow-lg group">
+              <div className="bg-background rounded-xl sm:rounded-2xl border border-border p-3 sm:p-5 flex flex-col justify-between hover:border-primary/50 transition-all hover:shadow-lg group">
                 <div>
-                  <div className="h-44 rounded-xl bg-gradient-to-br from-blue-900/40 via-secondary to-background border border-border flex flex-col items-center justify-center relative overflow-hidden p-4">
+                  <div className="h-32 min-[420px]:h-40 sm:h-44 rounded-lg sm:rounded-xl bg-gradient-to-br from-blue-900/40 via-secondary to-background border border-border flex flex-col items-center justify-center relative overflow-hidden p-2 sm:p-4">
                     {siteConfig.showcaseMedia?.acrylicKeychainImageUrl ? (
                       <img
                         src={siteConfig.showcaseMedia.acrylicKeychainImageUrl}
                         alt="Classic Acrylic NFC Keychain"
-                        className="w-full h-full object-cover rounded-lg"
+                        className="w-full h-full object-cover rounded-md sm:rounded-lg"
                         loading="lazy"
                         decoding="async"
                       />
                     ) : (
-                      <div className="w-24 h-32 rounded-2xl bg-white/10 dark:bg-white/5 border-2 border-white/30 backdrop-blur-sm p-2 flex flex-col justify-between items-center shadow-lg group-hover:scale-105 transition-transform">
-                        <div className="w-5 h-5 rounded-full border-2 border-slate-400"></div>
-                        <div className="w-16 h-16 rounded-xl bg-gradient-to-tr from-primary to-cyan-400 flex items-center justify-center text-white">
-                          <Heart className="w-7 h-7 fill-white" />
+                      <div className="w-20 sm:w-24 h-24 sm:h-32 rounded-xl sm:rounded-2xl bg-white/10 dark:bg-white/5 border-2 border-white/30 backdrop-blur-sm p-1.5 sm:p-2 flex flex-col justify-between items-center shadow-lg group-hover:scale-105 transition-transform">
+                        <div className="w-4 sm:w-5 h-4 sm:h-5 rounded-full border-2 border-slate-400"></div>
+                        <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-lg sm:rounded-xl bg-gradient-to-tr from-primary to-cyan-400 flex items-center justify-center text-white">
+                          <Heart className="w-5 sm:w-7 h-5 sm:h-7 fill-white" />
                         </div>
-                        <div className="w-8 h-1 rounded-full bg-white/40"></div>
+                        <div className="w-6 sm:w-8 h-1 rounded-full bg-white/40"></div>
                       </div>
                     )}
-                    <span className="absolute bottom-2 text-[10px] text-primary font-semibold bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-sm">
+                    <span className="absolute bottom-1.5 sm:bottom-2 text-[9px] sm:text-[10px] text-primary font-semibold bg-black/70 px-1.5 sm:px-2 py-0.5 rounded-full backdrop-blur-sm truncate max-w-[90%]">
                       Acrylic NFC Keychain
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold mt-4">Classic Acrylic Keychain</h3>
-                  <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold mt-2.5 sm:mt-4 leading-tight">Classic Acrylic Keychain</h3>
+                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 sm:mt-1.5 leading-snug line-clamp-3 sm:line-clamp-none">
                     Insert your photo inside an acrylic keychain blank with an embedded NFC tag. Tap with any phone or scan to replay your digital memory.
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-border/50 flex items-center gap-1.5 text-xs text-primary font-medium">
-                  <Radio className="w-3.5 h-3.5" />
-                  <span>NFC & Styled QR Ready</span>
+                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-border/50 flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-primary font-medium">
+                  <Radio className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">NFC & Styled QR Ready</span>
                 </div>
               </div>
 
               {/* Mockup Card 2: Custom Styled QR Code Photo */}
-              <div className="bg-background rounded-2xl border border-border p-5 flex flex-col justify-between hover:border-primary/50 transition-all hover:shadow-lg group">
+              <div className="bg-background rounded-xl sm:rounded-2xl border border-border p-3 sm:p-5 flex flex-col justify-between hover:border-primary/50 transition-all hover:shadow-lg group">
                 <div>
-                  <div className="h-44 rounded-xl bg-gradient-to-br from-pink-900/30 via-secondary to-background border border-border flex flex-col items-center justify-center relative overflow-hidden p-4">
+                  <div className="h-32 min-[420px]:h-40 sm:h-44 rounded-lg sm:rounded-xl bg-gradient-to-br from-pink-900/30 via-secondary to-background border border-border flex flex-col items-center justify-center relative overflow-hidden p-2 sm:p-4">
                     {siteConfig.showcaseMedia?.styledQrCardImageUrl ? (
                       <img
                         src={siteConfig.showcaseMedia.styledQrCardImageUrl}
                         alt="Styled QR Photo Card Flatlay"
-                        className="w-full h-full object-cover rounded-lg"
+                        className="w-full h-full object-cover rounded-md sm:rounded-lg"
                         loading="lazy"
                         decoding="async"
                       />
                     ) : (
-                      <div className="w-28 h-32 rounded-xl bg-white dark:bg-slate-900 border border-border shadow-lg p-2 flex flex-col justify-between items-center group-hover:scale-105 transition-transform">
-                        <div className="w-full h-12 rounded-lg bg-gradient-to-r from-rose-400 to-pink-500 flex items-center justify-center text-[9px] text-white font-bold">
+                      <div className="w-20 sm:w-28 h-24 sm:h-32 rounded-lg sm:rounded-xl bg-white dark:bg-slate-900 border border-border shadow-lg p-1.5 sm:p-2 flex flex-col justify-between items-center group-hover:scale-105 transition-transform">
+                        <div className="w-full h-8 sm:h-12 rounded bg-gradient-to-r from-rose-400 to-pink-500 flex items-center justify-center text-[8px] sm:text-[9px] text-white font-bold">
                           Couple Photo
                         </div>
-                        <div className="w-12 h-12 rounded-md bg-secondary border border-border flex items-center justify-center">
-                          <QrCode className="w-9 h-9 text-foreground" />
+                        <div className="w-8 sm:w-12 h-8 sm:h-12 rounded bg-secondary border border-border flex items-center justify-center">
+                          <QrCode className="w-6 sm:w-9 h-6 sm:h-9 text-foreground" />
                         </div>
-                        <span className="text-[8px] text-muted-foreground font-mono">SCAN ME</span>
+                        <span className="text-[7px] sm:text-[8px] text-muted-foreground font-mono">SCAN ME</span>
                       </div>
                     )}
-                    <span className="absolute bottom-2 text-[10px] text-rose-300 font-semibold bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-sm">
+                    <span className="absolute bottom-1.5 sm:bottom-2 text-[9px] sm:text-[10px] text-rose-300 font-semibold bg-black/70 px-1.5 sm:px-2 py-0.5 rounded-full backdrop-blur-sm truncate max-w-[90%]">
                       Printable Photo Card
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold mt-4">Styled QR Photo Card</h3>
-                  <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold mt-2.5 sm:mt-4 leading-tight">Styled QR Photo Card</h3>
+                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 sm:mt-1.5 leading-snug line-clamp-3 sm:line-clamp-none">
                     We deliver a high-resolution artistic photo card featuring your portrait and a custom scannable QR code. Perfect for wallets, desks, or framed keepsakes.
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-border/50 flex items-center gap-1.5 text-xs text-rose-400 font-medium">
-                  <Camera className="w-3.5 h-3.5" />
-                  <span>Point Any Phone Camera</span>
+                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-border/50 flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-rose-400 font-medium">
+                  <Camera className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">Point Any Phone Camera</span>
                 </div>
               </div>
 
               {/* Mockup Card 3: Smartphone Tapping Keychain (NFC in Action) */}
-              <div className="bg-background rounded-2xl border border-cyan-500/50 p-5 flex flex-col justify-between hover:border-cyan-400 transition-all hover:shadow-xl shadow-cyan-500/10 group relative">
-                <div className="absolute -top-3 right-4 bg-cyan-500 text-slate-950 font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-md">
+              <div className="bg-background rounded-xl sm:rounded-2xl border border-cyan-500/50 p-3 sm:p-5 flex flex-col justify-between hover:border-cyan-400 transition-all hover:shadow-xl shadow-cyan-500/10 group relative">
+                <div className="absolute -top-2.5 sm:-top-3 right-2 sm:right-4 bg-cyan-500 text-slate-950 font-bold text-[8px] sm:text-[10px] uppercase tracking-wider px-2 sm:px-2.5 py-0.5 rounded-full shadow-md z-10">
                   NFC in Action
                 </div>
                 <div>
-                  <div className="h-44 rounded-xl bg-gradient-to-br from-cyan-900/40 via-secondary to-background border border-cyan-500/30 flex flex-col items-center justify-center relative overflow-hidden p-4">
+                  <div className="h-32 min-[420px]:h-40 sm:h-44 rounded-lg sm:rounded-xl bg-gradient-to-br from-cyan-900/40 via-secondary to-background border border-cyan-500/30 flex flex-col items-center justify-center relative overflow-hidden p-2 sm:p-4">
                     {siteConfig.showcaseMedia?.phoneTapImageUrl ? (
                       <img
                         src={siteConfig.showcaseMedia.phoneTapImageUrl}
                         alt="Smartphone Tapping Keychain - NFC in Action"
-                        className="w-full h-full object-cover rounded-lg"
+                        className="w-full h-full object-cover rounded-md sm:rounded-lg"
                         loading="lazy"
                         decoding="async"
                       />
                     ) : (
-                      <div className="w-32 h-28 rounded-2xl bg-slate-900 border-2 border-slate-700 p-2 flex flex-col justify-between shadow-xl group-hover:scale-105 transition-transform">
-                        <div className="w-full bg-primary/20 border border-primary/40 rounded-lg p-1.5 flex items-center gap-1.5">
-                          <Sparkles className="w-3 h-3 text-primary shrink-0" />
-                          <span className="text-[8px] text-primary font-bold truncate">Open SayWith Story</span>
+                      <div className="w-24 sm:w-32 h-20 sm:h-28 rounded-xl sm:rounded-2xl bg-slate-900 border-2 border-slate-700 p-1.5 sm:p-2 flex flex-col justify-between shadow-xl group-hover:scale-105 transition-transform">
+                        <div className="w-full bg-primary/20 border border-primary/40 rounded p-1 flex items-center gap-1">
+                          <Sparkles className="w-2.5 sm:w-3 h-2.5 sm:h-3 text-primary shrink-0" />
+                          <span className="text-[7px] sm:text-[8px] text-primary font-bold truncate">Open Story</span>
                         </div>
-                        <div className="flex justify-center items-center py-2">
-                          <Radio className="w-6 h-6 text-cyan-400 animate-pulse" />
+                        <div className="flex justify-center items-center py-1 sm:py-2">
+                          <Radio className="w-4 sm:w-6 h-4 sm:h-6 text-cyan-400 animate-pulse" />
                         </div>
-                        <span className="text-[8px] text-center text-slate-400">Zero App Needed</span>
+                        <span className="text-[7px] sm:text-[8px] text-center text-slate-400">Zero App</span>
                       </div>
                     )}
-                    <span className="absolute bottom-2 text-[10px] text-cyan-300 font-semibold bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-sm">
+                    <span className="absolute bottom-1.5 sm:bottom-2 text-[9px] sm:text-[10px] text-cyan-300 font-semibold bg-black/70 px-1.5 sm:px-2 py-0.5 rounded-full backdrop-blur-sm truncate max-w-[90%]">
                       ⚡ Instant Phone Tap
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold mt-4">NFC Tap in Action</h3>
-                  <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold mt-2.5 sm:mt-4 leading-tight">NFC Tap in Action</h3>
+                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 sm:mt-1.5 leading-snug line-clamp-3 sm:line-clamp-none">
                     Simply hold your smartphone over the keychain. The embedded NFC antenna triggers a notification in 1 second, opening your story automatically.
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-border/50 flex items-center gap-1.5 text-xs text-cyan-400 font-medium">
-                  <Smartphone className="w-3.5 h-3.5" />
-                  <span>iOS & Android Native</span>
+                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-border/50 flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-cyan-400 font-medium">
+                  <Smartphone className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">iOS & Android Native</span>
                 </div>
               </div>
 
               {/* Mockup Card 4: Gift Packaging & Unboxing */}
-              <div className="bg-background rounded-2xl border border-border p-5 flex flex-col justify-between hover:border-primary/50 transition-all hover:shadow-lg group">
+              <div className="bg-background rounded-xl sm:rounded-2xl border border-border p-3 sm:p-5 flex flex-col justify-between hover:border-primary/50 transition-all hover:shadow-lg group">
                 <div>
-                  <div className="h-44 rounded-xl bg-gradient-to-br from-amber-900/30 via-secondary to-background border border-border flex flex-col items-center justify-center relative overflow-hidden p-4">
+                  <div className="h-32 min-[420px]:h-40 sm:h-44 rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-900/30 via-secondary to-background border border-border flex flex-col items-center justify-center relative overflow-hidden p-2 sm:p-4">
                     {siteConfig.showcaseMedia?.giftPackagingImageUrl ? (
                       <img
                         src={siteConfig.showcaseMedia.giftPackagingImageUrl}
                         alt="Gift Packaging & Unboxing Presentation"
-                        className="w-full h-full object-cover rounded-lg"
+                        className="w-full h-full object-cover rounded-md sm:rounded-lg"
                         loading="lazy"
                         decoding="async"
                       />
                     ) : (
-                      <div className="w-28 h-28 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border border-amber-400/40 p-2.5 flex flex-col justify-between items-center shadow-xl group-hover:scale-105 transition-transform relative">
-                        <div className="w-8 h-8 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center">
-                          <Gift className="w-4 h-4" />
+                      <div className="w-20 sm:w-28 h-20 sm:h-28 rounded-xl sm:rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border border-amber-400/40 p-2 sm:p-2.5 flex flex-col justify-between items-center shadow-xl group-hover:scale-105 transition-transform relative">
+                        <div className="w-6 sm:w-8 h-6 sm:h-8 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center">
+                          <Gift className="w-3 sm:w-4 h-3 sm:h-4" />
                         </div>
                         <div className="text-center">
-                          <p className="text-[10px] font-bold text-amber-200">Pocket Token / Frame</p>
-                          <p className="text-[8px] text-slate-300">Desk Photo & Token</p>
+                          <p className="text-[9px] sm:text-[10px] font-bold text-amber-200">Pocket Token</p>
+                          <p className="text-[7px] sm:text-[8px] text-slate-300">Desk Photo</p>
                         </div>
-                        <div className="w-12 h-1 rounded-full bg-amber-400/40"></div>
+                        <div className="w-8 sm:w-12 h-1 rounded-full bg-amber-400/40"></div>
                       </div>
                     )}
-                    <span className="absolute bottom-2 text-[10px] text-amber-300 font-semibold bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-sm">
+                    <span className="absolute bottom-1.5 sm:bottom-2 text-[9px] sm:text-[10px] text-amber-300 font-semibold bg-black/70 px-1.5 sm:px-2 py-0.5 rounded-full backdrop-blur-sm truncate max-w-[90%]">
                       Unboxing Experience
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold mt-4">Gift Box Unboxing</h3>
-                  <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold mt-2.5 sm:mt-4 leading-tight">Gift Box Unboxing</h3>
+                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 sm:mt-1.5 leading-snug line-clamp-3 sm:line-clamp-none">
                     Present your keychain or styled QR photo in an elegant gift box. When they open it and tap with their phone, it delivers an unforgettable surprise.
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-border/50 flex items-center gap-1.5 text-xs text-amber-400 font-medium">
-                  <Gift className="w-3.5 h-3.5" />
-                  <span>Unforgettable Gift Surprise</span>
+                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-border/50 flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-amber-400 font-medium">
+                  <Gift className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">Unforgettable Surprise</span>
                 </div>
               </div>
             </div>
@@ -1157,74 +1157,82 @@ export default function SayWithLandingPage() {
         </section>
 
         {/* How It Works: Selecting Template -> Digital Presence Delivered */}
-        <section id="how-it-works" className="py-20">
-          <div className="container mx-auto px-6 max-w-6xl">
-            <div className="text-center max-w-3xl mx-auto">
+        <section id="how-it-works" className="py-16 sm:py-20">
+          <div className="container mx-auto px-3 sm:px-6 max-w-6xl">
+            <div className="text-center max-w-3xl mx-auto px-2">
               <h2 className="text-xs uppercase tracking-widest text-primary font-semibold">The Process</h2>
-              <p className="text-3xl sm:text-4xl font-headline font-bold mt-2">How We Create Your Digital Presence</p>
-              <p className="mt-3 text-muted-foreground">
+              <p className="text-2xl sm:text-4xl font-headline font-bold mt-2">How We Create Your Digital Presence</p>
+              <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-muted-foreground">
                 We design and host your interactive digital story, providing you with your custom styled QR photo and NFC link.
               </p>
             </div>
 
-            <div className="mt-16 grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+            <div className="mt-10 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 md:gap-8 relative">
               {/* Step 1 */}
-              <div className="bg-background/80 p-6 rounded-2xl border border-border/70 flex flex-col items-start relative group hover:border-primary/50 transition-colors">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
-                  1
+              <div className="bg-background/80 p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-border/70 flex flex-col justify-between relative group hover:border-primary/50 transition-colors">
+                <div>
+                  <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-sm sm:text-xl mb-2.5 sm:mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                    1
+                  </div>
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold leading-tight">Pick a Template</h3>
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-muted-foreground leading-snug line-clamp-3 sm:line-clamp-none">
+                    Browse 50+ cinematic designs: Falling Rose Petals, Retro Vinyl, Starry Night, Polaroid, or Spotify cards.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold">Pick a Template</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Browse 50+ cinematic designs: Falling Rose Petals, Retro Vinyl, Starry Night, Polaroid, or Spotify cards.
-                </p>
-                <div className="mt-4 flex items-center gap-1.5 text-xs text-primary font-medium">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>50+ cinematic styles</span>
+                <div className="mt-2.5 sm:mt-4 flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-primary font-medium">
+                  <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">50+ cinematic styles</span>
                 </div>
               </div>
 
               {/* Step 2 */}
-              <div className="bg-background/80 p-6 rounded-2xl border border-border/70 flex flex-col items-start relative group hover:border-primary/50 transition-colors">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
-                  2
+              <div className="bg-background/80 p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-border/70 flex flex-col justify-between relative group hover:border-primary/50 transition-colors">
+                <div>
+                  <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-sm sm:text-xl mb-2.5 sm:mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                    2
+                  </div>
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold leading-tight">Message Your Media</h3>
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-muted-foreground leading-snug line-clamp-3 sm:line-clamp-none">
+                    Send us your photos or video clip, favorite background music or voice message, and personal letter via chat.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold">Message Us Your Media</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Send us your photos or video clip, favorite background music or voice message, and personal letter via chat.
-                </p>
-                <div className="mt-4 flex items-center gap-1.5 text-xs text-primary font-medium">
-                  <Music className="w-3.5 h-3.5" />
-                  <span>Media + audio sync</span>
+                <div className="mt-2.5 sm:mt-4 flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-primary font-medium">
+                  <Music className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">Media + audio sync</span>
                 </div>
               </div>
 
               {/* Step 3 */}
-              <div className="bg-background/80 p-6 rounded-2xl border border-border/70 flex flex-col items-start relative group hover:border-primary/50 transition-colors">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
-                  3
+              <div className="bg-background/80 p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-border/70 flex flex-col justify-between relative group hover:border-primary/50 transition-colors">
+                <div>
+                  <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-sm sm:text-xl mb-2.5 sm:mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                    3
+                  </div>
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold leading-tight">Get Digital Presence</h3>
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-muted-foreground leading-snug line-clamp-3 sm:line-clamp-none">
+                    We host your memory forever and provide your high-resolution custom styled QR photo card and NFC link.
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold">Get Your Digital Presence</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  We host your memory forever and provide your high-resolution custom styled QR photo card and NFC link.
-                </p>
-                <div className="mt-4 flex items-center gap-1.5 text-xs text-primary font-medium">
-                  <QrCode className="w-3.5 h-3.5" />
-                  <span>Styled QR Photo + Link</span>
+                <div className="mt-2.5 sm:mt-4 flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-primary font-medium">
+                  <QrCode className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="truncate">Styled QR + Link</span>
                 </div>
               </div>
 
               {/* Step 4 */}
-              <div className="bg-background/80 p-6 rounded-2xl border border-border/70 flex flex-col items-start relative group hover:border-primary/50 transition-colors">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
-                  4
+              <div className="bg-background/80 p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-border/70 flex flex-col justify-between relative group hover:border-primary/50 transition-colors">
+                <div>
+                  <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-sm sm:text-xl mb-2.5 sm:mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
+                    4
+                  </div>
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold leading-tight">Keychains & Gifts</h3>
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-muted-foreground leading-snug line-clamp-3 sm:line-clamp-none">
+                    Load it onto any NFC keychain or print your styled QR photo for cards, frames, or tokens. Tap or scan anytime!
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold">Use in Keychains & Gifts</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Load it onto any NFC keychain or print your styled QR photo for cards, frames, or tokens. Tap or scan anytime!
-                </p>
-                <div className="mt-4 flex items-center gap-1.5 text-xs text-primary font-medium">
-                  <Smartphone className="w-3.5 h-3.5" />
-                  <span>Instant NFC & QR access</span>
+                <div className="mt-2.5 sm:mt-4 flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs text-primary font-medium">
+                  <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Instant NFC & QR access</span>
                 </div>
               </div>
             </div>
