@@ -25,13 +25,19 @@
     "phone": "09771899301",
     "description": "Physical acrylic keychains, premium prints, and personalized packaging handcrafted with love by Prints & Craft by Rixi."
   },
+  "owner": {
+    "name": "easytechSolution(ETS)",
+    "displayName": "easytechSolution(ETS)",
+    "websiteUrl": "https://etsdigital.vercel.app/",
+    "tagline": "Brand owned & developed by easytechSolution(ETS)"
+  },
   "ordering": {
-    "directChatUrl": "https://messenger.com",
+    "directChatUrl": "https://www.messenger.com/t/389320920938850",
     "platformName": "Messenger",
     "buttonLabel": "Chat to Order"
   },
   "socials": {
-    "messengerUrl": "https://messenger.com",
+    "messengerUrl": "https://www.messenger.com/t/389320920938850",
     "instagramUrl": "https://instagram.com",
     "whatsappUrl": "https://whatsapp.com",
     "facebookUrl": "https://facebook.com",

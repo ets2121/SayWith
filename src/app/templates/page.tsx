@@ -104,6 +104,15 @@ export default function TemplatesPage() {
         description?: string;
       }
     | undefined;
+  const owner = ((siteConfig as Record<string, unknown>).owner ||
+    (siteConfigDefault as Record<string, unknown>).owner) as
+    | {
+        name?: string;
+        displayName?: string;
+        websiteUrl?: string;
+        tagline?: string;
+      }
+    | undefined;
 
   const getOrderLink = (template?: TemplateItem) => {
     const directUrl =
@@ -481,6 +490,19 @@ export default function TemplatesPage() {
                 className="rounded"
               />
               <span className="font-bold text-foreground">SayWith</span>
+              {owner?.name && (
+                <span className="text-[11px] text-muted-foreground">
+                  by{" "}
+                  <a
+                    href={owner.websiteUrl || "https://etsdigital.vercel.app/"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary hover:underline"
+                  >
+                    {owner.name}
+                  </a>
+                </span>
+              )}
             </div>
             {partner?.enabled && partner?.name && (
               <div className="flex items-center gap-2 pl-2 border-l border-border/60">

@@ -31,7 +31,9 @@ export const metadata: Metadata = {
   title: "SayWith — Say it with style. Make it unforgettable.",
   description: "Transform your words, media, and ideas into stunning, shareable templates. Create, customize, and share your vision with SayWith.",
   keywords: ["SayWith", "templates", "QR code", "social media design", "Gen Z marketing", "creative media", "Instagram story templates", "Facebook story templates", "digital design", "QR code sharing", "logo design", "motivational templates", "video templates"],
-  authors: [{ name: "Mark john Valdez" }],
+  authors: [{ name: "easytechSolution(ETS)", url: "https://etsdigital.vercel.app/" }],
+  creator: "easytechSolution(ETS)",
+  publisher: "easytechSolution(ETS)",
   robots: {
     index: true,
     follow: true,

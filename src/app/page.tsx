@@ -274,6 +274,15 @@ export default function SayWithLandingPage() {
       description?: string;
     }
     | undefined;
+  const owner = ((siteConfig as Record<string, unknown>).owner ||
+    (siteConfigDefault as Record<string, unknown>).owner) as
+    | {
+      name?: string;
+      displayName?: string;
+      websiteUrl?: string;
+      tagline?: string;
+    }
+    | undefined;
 
   // Direct link generator to configured messaging platform (e.g. Messenger, WhatsApp, or Instagram)
   const getOrderLink = (template?: TemplateItem, useCaseName?: string) => {
@@ -454,6 +463,19 @@ export default function SayWithLandingPage() {
                 {partner.phone && <span className="text-[11px] font-mono text-pink-300">{partner.phone}</span>}
               </div>
             )}
+
+            <div className="pt-2 border-t border-border/30 text-center text-[11px] text-muted-foreground">
+              <span>Brand owned by </span>
+              <a
+                href={owner?.websiteUrl || "https://etsdigital.vercel.app/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary hover:underline inline-flex items-center gap-1"
+              >
+                <span>{owner?.name || "easytechSolution(ETS)"}</span>
+                <span className="text-[9px]">↗</span>
+              </a>
+            </div>
           </div>
         )}
       </header>
@@ -1778,7 +1800,20 @@ export default function SayWithLandingPage() {
             <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
               <div className="flex items-center gap-3">
                 <Image src="/icons/icon-192x192.png" alt="SayWith Logo" width={32} height={32} className="rounded-lg" />
-                <span className="font-headline font-bold text-lg">SayWith</span>
+                <div>
+                  <span className="font-headline font-bold text-lg block leading-tight">SayWith</span>
+                  {owner?.name && (
+                    <a
+                      href={owner.websiteUrl || "https://etsdigital.vercel.app/"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-0.5"
+                    >
+                      <span>by {owner.name}</span>
+                      <span className="text-[9px]">↗</span>
+                    </a>
+                  )}
+                </div>
               </div>
               {partner?.enabled && partner?.name && (
                 <div className="flex items-center gap-2.5 sm:pl-4 sm:border-l sm:border-border/60">
@@ -1835,8 +1870,22 @@ export default function SayWithLandingPage() {
             </div>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-border/40 text-center text-xs text-muted-foreground">
-            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> SayWith {partner?.name ? `× ${partner.name}` : ""}. All rights reserved. The digital presence provider for NFC tap & styled QR code photo memories.
+          <div className="mt-8 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-muted-foreground">
+            <div>
+              &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> SayWith {partner?.name ? `× ${partner.name}` : ""}. All rights reserved.
+            </div>
+            <div className="flex items-center gap-1.5 justify-center sm:justify-end">
+              <span>Brand Owner:</span>
+              <a
+                href={owner?.websiteUrl || "https://etsdigital.vercel.app/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary hover:underline inline-flex items-center gap-1"
+              >
+                <span>{owner?.name || "easytechSolution(ETS)"}</span>
+                <span className="text-[10px]">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </footer>
