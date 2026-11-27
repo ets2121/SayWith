@@ -877,108 +877,119 @@ export default function SayWithLandingPage() {
         </section>
 
         {/* Dedicated NFC Instant Tap Feature Spotlight Section */}
-        <section id="nfc-feature" className="py-20 bg-gradient-to-b from-slate-950 via-slate-900/90 to-background border-y border-cyan-800/40 relative overflow-hidden">
+        <section id="nfc-feature" className="py-16 sm:py-20 bg-gradient-to-b from-slate-950 via-slate-900/90 to-background border-y border-cyan-800/40 relative overflow-hidden">
           {/* Glowing Ambient Backdrop */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-          <div className="container mx-auto px-6 max-w-6xl relative z-10">
-            <div className="text-center max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs md:text-sm font-semibold mb-4 shadow-sm">
-                <Radio className="w-4 h-4 text-cyan-400 animate-pulse" />
+          <div className="container mx-auto px-3 sm:px-6 max-w-6xl relative z-10">
+            <div className="text-center max-w-3xl mx-auto px-2">
+              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs md:text-sm font-semibold mb-3 sm:mb-4 shadow-sm">
+                <Radio className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400 animate-pulse" />
                 <span>NFC Instant Tap Feature</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-headline font-bold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-headline font-bold text-white tracking-tight">
                 How NFC Tap Works <span className="text-cyan-400">Like Magic</span>
               </h2>
-              <p className="mt-3 text-base sm:text-lg text-slate-300">
+              <p className="mt-2 sm:mt-3 text-xs sm:text-base md:text-lg text-slate-300">
                 No apps to download. No accounts to register. Simply hold your phone to the keychain, and your personalized digital memory instantly springs to life.
               </p>
             </div>
 
-            {/* 3 Step NFC Flow with Styled QR Bonus */}
-            <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* 4 Cards Grid (2 Columns on Mobile, 4 Columns on Desktop) */}
+            <div className="mt-8 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {/* Step 1 */}
-              <div className="rounded-2xl bg-slate-900/80 border border-cyan-500/30 p-6 flex flex-col justify-between hover:border-cyan-400/60 transition-all shadow-xl group">
+              <div className="rounded-xl sm:rounded-2xl bg-slate-900/80 border border-cyan-500/30 p-3.5 sm:p-6 flex flex-col justify-between hover:border-cyan-400/60 transition-all shadow-xl group">
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 flex items-center justify-center font-bold text-xl group-hover:scale-110 transition-transform">
-                      <Radio className="w-6 h-6 animate-pulse" />
+                  <div className="flex items-center justify-between mb-2.5 sm:mb-4">
+                    <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 flex items-center justify-center font-bold text-sm sm:text-xl group-hover:scale-110 transition-transform">
+                      <Radio className="w-4 h-4 sm:w-6 sm:h-6 animate-pulse" />
                     </div>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">
-                      Step 1 • Hardware
+                    <span className="text-[9px] sm:text-xs font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">
+                      Step 1 • Chip
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">Embedded NFC Chip</h3>
-                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                    Inside the acrylic keychain or token blank sits an ultra-durable NTAG215 microchip programmed with your permanent SayWith link. It requires zero batteries and lasts for decades.
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold text-white leading-tight">Embedded NFC Chip</h3>
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slate-300 leading-snug line-clamp-3 sm:line-clamp-none">
+                    Inside the acrylic keychain sits an ultra-durable NTAG215 microchip programmed with your permanent SayWith link.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-800 text-xs text-cyan-400 font-medium flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Battery-free & lifetime durable</span>
+                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-4 border-t border-slate-800 text-[10px] sm:text-xs text-cyan-400 font-medium flex items-center gap-1 sm:gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Battery-free & durable</span>
                 </div>
               </div>
 
               {/* Step 2 */}
-              <div className="rounded-2xl bg-slate-900/80 border border-primary/40 p-6 flex flex-col justify-between hover:border-primary transition-all shadow-xl group">
+              <div className="rounded-xl sm:rounded-2xl bg-slate-900/80 border border-primary/40 p-3.5 sm:p-6 flex flex-col justify-between hover:border-primary transition-all shadow-xl group">
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/20 border border-primary/40 text-primary flex items-center justify-center font-bold text-xl group-hover:scale-110 transition-transform">
-                      <Smartphone className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-2.5 sm:mb-4">
+                    <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/20 border border-primary/40 text-primary flex items-center justify-center font-bold text-sm sm:text-xl group-hover:scale-110 transition-transform">
+                      <Smartphone className="w-4 h-4 sm:w-6 sm:h-6" />
                     </div>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-primary/20 text-primary-foreground border border-primary/30">
-                      Step 2 • 1-Second Tap
+                    <span className="text-[9px] sm:text-xs font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-primary/20 text-primary-foreground border border-primary/30">
+                      Step 2 • Tap
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">Hold Phone Near It</h3>
-                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                    Touch the top of any iPhone (iPhone XS or newer) or the back of any Android phone near the keychain. A native banner immediately illuminates on the screen without unlocking any app.
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold text-white leading-tight">Hold Phone Near It</h3>
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slate-300 leading-snug line-clamp-3 sm:line-clamp-none">
+                    Touch the top of any iPhone or back of Android near the keychain. A native banner immediately illuminates on screen.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-800 text-xs text-primary font-medium flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Works natively on iOS & Android</span>
+                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-4 border-t border-slate-800 text-[10px] sm:text-xs text-primary font-medium flex items-center gap-1 sm:gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Native on iOS & Android</span>
                 </div>
               </div>
 
               {/* Step 3 */}
-              <div className="rounded-2xl bg-slate-900/80 border border-emerald-500/30 p-6 flex flex-col justify-between hover:border-emerald-400/60 transition-all shadow-xl group">
+              <div className="rounded-xl sm:rounded-2xl bg-slate-900/80 border border-emerald-500/30 p-3.5 sm:p-6 flex flex-col justify-between hover:border-emerald-400/60 transition-all shadow-xl group">
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-bold text-xl group-hover:scale-110 transition-transform">
-                      <Film className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-2.5 sm:mb-4">
+                    <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-bold text-sm sm:text-xl group-hover:scale-110 transition-transform">
+                      <Film className="w-4 h-4 sm:w-6 sm:h-6" />
                     </div>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
-                      Step 3 • Experience
+                    <span className="text-[9px] sm:text-xs font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">
+                      Step 3 • Story
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">Instant Story Plays</h3>
-                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                    Tap the notification, and Safari or Chrome opens directly into your personalized full-screen story. Your video, music note, subtitles, and heartfelt message play in high fidelity.
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold text-white leading-tight">Instant Story Plays</h3>
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slate-300 leading-snug line-clamp-3 sm:line-clamp-none">
+                    Tap the notification to open your personalized full-screen story. Your video, music, subtitles, and letter play instantly.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-800 text-xs text-emerald-400 font-medium flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Synchronized music + video reel</span>
+                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-4 border-t border-slate-800 text-[10px] sm:text-xs text-emerald-400 font-medium flex items-center gap-1 sm:gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Music + video reel</span>
+                </div>
+              </div>
+
+              {/* Step 4 / Bonus */}
+              <div className="rounded-xl sm:rounded-2xl bg-slate-900/80 border border-amber-500/30 p-3.5 sm:p-6 flex flex-col justify-between hover:border-amber-400/60 transition-all shadow-xl group">
+                <div>
+                  <div className="flex items-center justify-between mb-2.5 sm:mb-4">
+                    <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-bold text-sm sm:text-xl group-hover:scale-110 transition-transform">
+                      <QrCode className="w-4 h-4 sm:w-6 sm:h-6" />
+                    </div>
+                    <span className="text-[9px] sm:text-xs font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-800">
+                      Bonus • Styled QR
+                    </span>
+                  </div>
+                  <h3 className="text-xs min-[380px]:text-sm sm:text-lg font-bold text-white leading-tight">Styled QR Scan</h3>
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm text-slate-300 leading-snug line-clamp-3 sm:line-clamp-none">
+                    For phones without NFC, the custom styled QR photo card can be scanned by any smartphone camera with zero apps.
+                  </p>
+                </div>
+                <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-4 border-t border-slate-800 text-[10px] sm:text-xs text-amber-400 font-medium flex items-center gap-1 sm:gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Point any phone camera</span>
                 </div>
               </div>
             </div>
 
-            {/* Styled QR Camera Fallback Notice */}
-            <div className="mt-8 rounded-2xl bg-slate-900/60 border border-slate-800 p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-primary shrink-0">
-                  <QrCode className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-white">Bonus: Dual Access with Styled QR Code Photo</p>
-                  <p className="text-xs text-slate-400">
-                    If someone has a device without NFC, our matching custom styled QR photo card can be scanned by any smartphone camera instantly.
-                  </p>
-                </div>
-              </div>
-              <a href="#templates" className="shrink-0 w-full sm:w-auto">
-                <Button size="sm" variant="outline" className="w-full sm:w-auto border-cyan-500/50 text-cyan-300 hover:bg-cyan-950">
+            {/* Bottom CTA Button */}
+            <div className="mt-8 sm:mt-10 text-center">
+              <a href="#templates">
+                <Button size="sm" variant="outline" className="border-cyan-500/50 text-cyan-300 hover:bg-cyan-950 px-6 py-2 text-xs sm:text-sm">
                   Browse 50+ Styles
                 </Button>
               </a>
