@@ -9,7 +9,8 @@ import { Home } from 'lucide-react';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { ErrorDisplay } from '@/components/common/ErrorDisplay';
 import { getTemplateComponent } from '@/components/templates/templateRegistry';
-import { type SaywithPlayerData } from '@/hooks/useSaywithPlayer';
+import { TemplateTypographyWrapper } from '@/components/common/TemplateTypographyWrapper';
+import { type SaywithPlayerData, type FontConfig } from '@/hooks/useSaywithPlayer';
 
 export interface SaywithData extends SaywithPlayerData {
   template: string;
@@ -104,7 +105,9 @@ export default function ForYouPage() {
       {data?.audioUrl && (
         <link rel="preload" href={data.audioUrl} as="audio" fetchPriority="low" />
       )}
-      <TemplateComponent data={data} />
+      <TemplateTypographyWrapper data={data}>
+        <TemplateComponent data={data} />
+      </TemplateTypographyWrapper>
     </>
   );
 }

@@ -51,12 +51,24 @@ const formatTextForDisplay = (text: string): string => {
 };
 
 
+export interface FontConfig {
+  titleFont?: string;
+  titleSize?: string;
+  subtitleFont?: string;
+  subtitleSize?: string;
+}
+
 export interface SaywithPlayerData {
   mediaUrl: string;
   audioUrl: string;
   srtContent: string;
   name: string;
   mute?: boolean;
+  fontConfig?: FontConfig | null;
+  titleFont?: string | null;
+  titleSize?: string | null;
+  subtitleFont?: string | null;
+  subtitleSize?: string | null;
 }
 
 export const useSaywithPlayer = (data: SaywithPlayerData) => {
