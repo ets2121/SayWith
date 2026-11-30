@@ -15,17 +15,21 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
   // Extract custom font configuration (supports both nested fontConfig and flat properties)
   const titleFont = data.fontConfig?.titleFont || data.titleFont;
   const titleSize = data.fontConfig?.titleSize || data.titleSize;
+  const titleColor = data.fontConfig?.titleColor || data.titleColor;
   const subtitleFont = data.fontConfig?.subtitleFont || data.subtitleFont;
   const subtitleSize = data.fontConfig?.subtitleSize || data.subtitleSize;
+  const subtitleColor = data.fontConfig?.subtitleColor || data.subtitleColor;
 
   const hasCustomTypography = useMemo(() => {
     return Boolean(
       (titleFont && titleFont !== "default") ||
       (subtitleFont && subtitleFont !== "default") ||
       titleSize ||
-      subtitleSize
+      subtitleSize ||
+      (titleColor && titleColor !== "default") ||
+      (subtitleColor && subtitleColor !== "default")
     );
-  }, [titleFont, titleSize, subtitleFont, subtitleSize]);
+  }, [titleFont, titleSize, titleColor, subtitleFont, subtitleSize, subtitleColor]);
 
   // Dynamically load Google Fonts if needed
   const fontUrl = useMemo(() => {
@@ -138,11 +142,17 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
   if (effectiveTitleSizeCss) {
     cssVariables["--saywith-title-size"] = effectiveTitleSizeCss;
   }
+  if (titleColor && titleColor !== "default") {
+    cssVariables["--saywith-title-color"] = titleColor;
+  }
   if (subtitleFont && subtitleFont !== "default") {
     cssVariables["--saywith-sub-font"] = getFontFamilyCss(subtitleFont);
   }
   if (effectiveSubtitleSizeCss) {
     cssVariables["--saywith-sub-size"] = effectiveSubtitleSizeCss;
+  }
+  if (subtitleColor && subtitleColor !== "default") {
+    cssVariables["--saywith-sub-color"] = subtitleColor;
   }
 
   return (
@@ -158,6 +168,7 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
           text-size-adjust: none !important;
           ${titleFont && titleFont !== "default" ? `font-family: var(--saywith-title-font) !important;` : ""}
           ${titleSize ? `font-size: var(--saywith-title-size) !important;` : ""}
+          ${titleColor && titleColor !== "default" ? `color: var(--saywith-title-color) !important;` : ""}
           ${titleScale < 1 ? `
             transform: scale(${titleScale}) !important;
             transform-origin: center center !important;
@@ -170,6 +181,7 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
           text-size-adjust: none !important;
           ${subtitleFont && subtitleFont !== "default" ? `font-family: var(--saywith-sub-font) !important;` : ""}
           ${subtitleSize ? `font-size: var(--saywith-sub-size) !important;` : ""}
+          ${subtitleColor && subtitleColor !== "default" ? `color: var(--saywith-sub-color) !important;` : ""}
           ${subtitleScale < 1 ? `
             transform: scale(${subtitleScale}) !important;
             transform-origin: center center !important;

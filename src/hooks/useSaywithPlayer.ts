@@ -56,8 +56,10 @@ const formatTextForDisplay = (text: string, maxWords: number = 4): string => {
 export interface FontConfig {
   titleFont?: string;
   titleSize?: string;
+  titleColor?: string;
   subtitleFont?: string;
   subtitleSize?: string;
+  subtitleColor?: string;
   subtitleMaxWords?: number;
 }
 
@@ -70,8 +72,10 @@ export interface SaywithPlayerData {
   fontConfig?: FontConfig | null;
   titleFont?: string | null;
   titleSize?: string | null;
+  titleColor?: string | null;
   subtitleFont?: string | null;
   subtitleSize?: string | null;
+  subtitleColor?: string | null;
   subtitleMaxWords?: number | null;
 }
 
