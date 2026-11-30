@@ -33,6 +33,9 @@ export default function Template16({ data }: Template16Props) {
       style={{ fontFamily: "'Great Vibes', cursive" }}
       onClick={handleInitialInteraction}
     >
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+      `}</style>
       {data.audioUrl && !useVideoAsAudioSource && <audio ref={audioRef} src={data.audioUrl} loop playsInline />}
       
       <div className="w-full max-w-2xl bg-white/70 backdrop-blur-sm shadow-2xl rounded-lg flex flex-col md:flex-row items-center p-6">
@@ -61,11 +64,11 @@ export default function Template16({ data }: Template16Props) {
         </div>
         
         <div className="w-full md:w-1/2 mt-6 md:mt-0 md:pl-8 text-center md:text-left">
-           <h1 className="text-5xl text-rose-800/80">{name}</h1>
+           <h1 className="text-5xl text-rose-800/80" style={{ fontFamily: "'Great Vibes', cursive" }}>{name}</h1>
            <div className="h-24 mt-4 text-3xl text-rose-600/70 leading-snug flex items-center justify-center md:justify-start">
               <div className="w-full">
                 {currentSubtitle.split('\n').map((line, index) => (
-                    <p key={index}>{line}</p>
+                    <p key={index} style={{ fontFamily: "'Great Vibes', cursive" }}>{line}</p>
                 ))}
               </div>
             </div>

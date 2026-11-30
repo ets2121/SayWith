@@ -33,6 +33,9 @@ export default function Template14({ data }: Template14Props) {
       style={{ fontFamily: "'Caveat', cursive" }}
       onClick={handleInitialInteraction}
     >
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap');
+      `}</style>
       {data.audioUrl && !useVideoAsAudioSource && <audio ref={audioRef} src={data.audioUrl} loop playsInline />}
       
       <div className="w-full max-w-sm flex flex-col items-center">

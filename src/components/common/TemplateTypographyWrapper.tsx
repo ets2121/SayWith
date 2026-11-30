@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useMemo } from "react";
-import { getGoogleFontHref } from "@/lib/fontCatalog";
+import { getGoogleFontHref, getFontFamilyCss } from "@/lib/fontCatalog";
 import { type SaywithData } from "@/app/fr/[id]/page";
 
 interface TemplateTypographyWrapperProps {
@@ -133,13 +133,13 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
 
   const cssVariables: Record<string, string> = {};
   if (titleFont && titleFont !== "default") {
-    cssVariables["--saywith-title-font"] = `'${titleFont}', sans-serif`;
+    cssVariables["--saywith-title-font"] = getFontFamilyCss(titleFont);
   }
   if (effectiveTitleSizeCss) {
     cssVariables["--saywith-title-size"] = effectiveTitleSizeCss;
   }
   if (subtitleFont && subtitleFont !== "default") {
-    cssVariables["--saywith-sub-font"] = `'${subtitleFont}', sans-serif`;
+    cssVariables["--saywith-sub-font"] = getFontFamilyCss(subtitleFont);
   }
   if (effectiveSubtitleSizeCss) {
     cssVariables["--saywith-sub-size"] = effectiveSubtitleSizeCss;
