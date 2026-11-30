@@ -50,7 +50,7 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
     }
   }, [fontUrl]);
 
-  // Dynamic DOM tagger + MutationObserver for templates
+  // Dynamic DOM tagger + MutationObserver across all templates
   useEffect(() => {
     if (!hasCustomTypography || !containerRef.current) return;
 
@@ -68,9 +68,17 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
         });
       }
 
-      // 2. Tag Subtitle elements (ignoring buttons, branding, and prompt notices)
-      const ignoreTexts = ["Click anywhere to play", "Saywith", "Playing from your library", name];
-      const candidates = container.querySelectorAll("main p, main span, [class*='sub'] p, [class*='sub'] span, [data-saywith-subtitle='true']");
+      // 2. Tag Subtitle elements across all templates
+      const ignoreTexts = [
+        "Click anywhere to play",
+        "Click to play",
+        "Click to Launch",
+        "Saywith",
+        "Playing from your library",
+        name,
+      ];
+
+      const candidates = container.querySelectorAll("p, span, [data-saywith-subtitle='true']");
       candidates.forEach((node) => {
         if (node.children.length === 0 && node.textContent) {
           const text = node.textContent.trim();
@@ -78,7 +86,9 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
             text &&
             !ignoreTexts.includes(text) &&
             !node.classList.contains("saywith-title-target") &&
-            !node.closest("button")
+            !node.closest("button") &&
+            !node.closest("header") &&
+            !node.closest("nav")
           ) {
             node.classList.add("saywith-sub-target");
           }
@@ -109,18 +119,30 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
     return <>{children}</>;
   }
 
+  // Calculate browser scale compensation for font sizes < 12px
+  // Browsers (like Chrome/WebKit) have internal minimum font size floors (often 10px-12px).
+  // Using transform: scale() allows text to scale smoothly all the way down to 5px without browser clamping.
+  const titleSizeNum = titleSize ? parseFloat(titleSize) : null;
+  const subtitleSizeNum = subtitleSize ? parseFloat(subtitleSize) : null;
+
+  const titleScale = titleSizeNum && titleSizeNum < 12 ? titleSizeNum / 12 : 1;
+  const subtitleScale = subtitleSizeNum && subtitleSizeNum < 12 ? subtitleSizeNum / 12 : 1;
+
+  const effectiveTitleSizeCss = titleSizeNum && titleSizeNum < 12 ? "12px" : titleSize;
+  const effectiveSubtitleSizeCss = subtitleSizeNum && subtitleSizeNum < 12 ? "12px" : subtitleSize;
+
   const cssVariables: Record<string, string> = {};
   if (titleFont && titleFont !== "default") {
     cssVariables["--saywith-title-font"] = `'${titleFont}', sans-serif`;
   }
-  if (titleSize) {
-    cssVariables["--saywith-title-size"] = titleSize;
+  if (effectiveTitleSizeCss) {
+    cssVariables["--saywith-title-size"] = effectiveTitleSizeCss;
   }
   if (subtitleFont && subtitleFont !== "default") {
     cssVariables["--saywith-sub-font"] = `'${subtitleFont}', sans-serif`;
   }
-  if (subtitleSize) {
-    cssVariables["--saywith-sub-size"] = subtitleSize;
+  if (effectiveSubtitleSizeCss) {
+    cssVariables["--saywith-sub-size"] = effectiveSubtitleSizeCss;
   }
 
   return (
@@ -132,13 +154,27 @@ export function TemplateTypographyWrapper({ data, children }: TemplateTypography
       <style>{`
         .saywith-customized-typography .saywith-title-target,
         .saywith-customized-typography [data-saywith-title="true"] {
+          -webkit-text-size-adjust: none !important;
+          text-size-adjust: none !important;
           ${titleFont && titleFont !== "default" ? `font-family: var(--saywith-title-font) !important;` : ""}
           ${titleSize ? `font-size: var(--saywith-title-size) !important;` : ""}
+          ${titleScale < 1 ? `
+            transform: scale(${titleScale}) !important;
+            transform-origin: center center !important;
+            display: inline-block !important;
+          ` : ""}
         }
         .saywith-customized-typography .saywith-sub-target,
         .saywith-customized-typography [data-saywith-subtitle="true"] {
+          -webkit-text-size-adjust: none !important;
+          text-size-adjust: none !important;
           ${subtitleFont && subtitleFont !== "default" ? `font-family: var(--saywith-sub-font) !important;` : ""}
           ${subtitleSize ? `font-size: var(--saywith-sub-size) !important;` : ""}
+          ${subtitleScale < 1 ? `
+            transform: scale(${subtitleScale}) !important;
+            transform-origin: center center !important;
+            display: inline-block !important;
+          ` : ""}
         }
       `}</style>
       {children}
