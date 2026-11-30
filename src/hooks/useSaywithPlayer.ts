@@ -38,12 +38,14 @@ const parseSrt = (srtText: string): SrtLine[] => {
     return entries;
 };
 
-const formatTextForDisplay = (text: string): string => {
-    const words = text.split(' ');
+const formatTextForDisplay = (text: string, maxWords: number = 4): string => {
+    if (!text) return '';
+    const words = text.split(/\s+/).filter(Boolean);
+    if (maxWords <= 0) return words.join(' ');
     let formattedText = '';
     for (let i = 0; i < words.length; i++) {
         formattedText += words[i] + ' ';
-        if ((i + 1) % 4 === 0 && i < words.length - 1) {
+        if ((i + 1) % maxWords === 0 && i < words.length - 1) {
             formattedText += '\n';
         }
     }
@@ -56,6 +58,7 @@ export interface FontConfig {
   titleSize?: string;
   subtitleFont?: string;
   subtitleSize?: string;
+  subtitleMaxWords?: number;
 }
 
 export interface SaywithPlayerData {
@@ -69,10 +72,16 @@ export interface SaywithPlayerData {
   titleSize?: string | null;
   subtitleFont?: string | null;
   subtitleSize?: string | null;
+  subtitleMaxWords?: number | null;
 }
 
 export const useSaywithPlayer = (data: SaywithPlayerData) => {
     const { mediaUrl, audioUrl, srtContent, name, mute } = data;
+    const maxWords = typeof data.fontConfig?.subtitleMaxWords === 'number' && data.fontConfig.subtitleMaxWords > 0
+      ? data.fontConfig.subtitleMaxWords
+      : typeof data.subtitleMaxWords === 'number' && data.subtitleMaxWords > 0
+      ? data.subtitleMaxWords
+      : 4;
     const [isPlaying, setIsPlaying] = useState(false);
     const [subtitles, setSubtitles] = useState<SrtLine[]>([]);
     const [currentSubtitle, setCurrentSubtitle] = useState('');
@@ -97,7 +106,7 @@ export const useSaywithPlayer = (data: SaywithPlayerData) => {
             try {
                 const parsedSubtitles = parseSrt(srtContent);
                 setSubtitles(parsedSubtitles);
-                setCurrentSubtitle(formatTextForDisplay(parsedSubtitles[0]?.text || ''));
+                setCurrentSubtitle(formatTextForDisplay(parsedSubtitles[0]?.text || '', maxWords));
             } catch (error) {
                 console.error("Failed to parse SRT data", error);
                 setCurrentSubtitle("Could not load subtitles.");
@@ -105,7 +114,7 @@ export const useSaywithPlayer = (data: SaywithPlayerData) => {
         } else {
              setCurrentSubtitle(name.split(' ').join('\n'));
         }
-    }, [srtContent, name]);
+    }, [srtContent, name, maxWords]);
 
     const playMedia = useCallback(() => {
         setIsPlaying(true);
@@ -260,7 +269,7 @@ export const useSaywithPlayer = (data: SaywithPlayerData) => {
                     const timeIntoSrt = time - activeLine.startTime;
                     
                     if (sentences.length <= 2) {
-                        setCurrentSubtitle(formatTextForDisplay(activeLine.text));
+                        setCurrentSubtitle(formatTextForDisplay(activeLine.text, maxWords));
                     } else {
                         const numChunks = Math.ceil(sentences.length / 2);
                         const chunkDuration = srtDuration / numChunks;
@@ -268,7 +277,7 @@ export const useSaywithPlayer = (data: SaywithPlayerData) => {
                         const startIndex = currentChunkIndex * 2;
                         const endIndex = Math.min(startIndex + 2, sentences.length);
                         const textToShow = sentences.slice(startIndex, endIndex).join(' ');
-                        setCurrentSubtitle(formatTextForDisplay(textToShow));
+                        setCurrentSubtitle(formatTextForDisplay(textToShow, maxWords));
                     }
                 } else {
                     setCurrentSubtitle('');
