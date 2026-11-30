@@ -23,6 +23,7 @@ export const AVAILABLE_FONTS: FontOption[] = [
   // Sans-Serif
   { value: "Poppins", label: "Poppins", category: "Sans-Serif", googleFontFamily: "Poppins:wght@400;600;700" },
   { value: "Inter", label: "Inter", category: "Sans-Serif", googleFontFamily: "Inter:wght@400;500;700" },
+  { value: "PT Sans", label: "PT Sans", category: "Sans-Serif", googleFontFamily: "PT+Sans:wght@400;700" },
   { value: "Montserrat", label: "Montserrat", category: "Sans-Serif", googleFontFamily: "Montserrat:wght@400;600;800" },
   { value: "Space Grotesk", label: "Space Grotesk", category: "Sans-Serif", googleFontFamily: "Space+Grotesk:wght@400;600;700" },
   { value: "Outfit", label: "Outfit", category: "Sans-Serif", googleFontFamily: "Outfit:wght@400;600;700" },
@@ -31,9 +32,12 @@ export const AVAILABLE_FONTS: FontOption[] = [
   { value: "Bebas Neue", label: "Bebas Neue", category: "Display / Bold", googleFontFamily: "Bebas+Neue" },
   { value: "Oswald", label: "Oswald", category: "Display / Bold", googleFontFamily: "Oswald:wght@400;600;700" },
   { value: "Anton", label: "Anton", category: "Display / Bold", googleFontFamily: "Anton" },
+  { value: "Orbitron", label: "Orbitron", category: "Display / Bold", googleFontFamily: "Orbitron:wght@400;700" },
+  { value: "Exo 2", label: "Exo 2", category: "Display / Bold", googleFontFamily: "Exo+2:wght@400;700" },
 
   // Vintage & Monospace
   { value: "Special Elite", label: "Special Elite", category: "Vintage / Monospace", googleFontFamily: "Special+Elite" },
+  { value: "Share Tech Mono", label: "Share Tech Mono", category: "Vintage / Monospace", googleFontFamily: "Share+Tech+Mono" },
   { value: "Space Mono", label: "Space Mono", category: "Vintage / Monospace", googleFontFamily: "Space+Mono:wght@400;700" },
 ];
 

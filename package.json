@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "upload:templates": "node scripts/upload-templates-r2.mjs"
+    "upload:templates": "node scripts/upload-templates-r2.mjs",
+    "sync:templates": "node scripts/sync-template-defaults.mjs"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.14.1",
