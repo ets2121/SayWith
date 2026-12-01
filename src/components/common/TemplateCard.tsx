@@ -32,9 +32,9 @@ export function TemplateCard({
   const [showVolume, setShowVolume] = useState(false);
   const [srcLoaded, setSrcLoaded] = useState(false);
 
-  // Lazy-load: set video src only when card enters viewport
+  // Lazy-load: defer both poster image and video src until card approaches viewport
   useEffect(() => {
-    if (!template.previewUrl || template.previewType !== "video") return;
+    if (!template.previewUrl) return;
     const el = frameRef.current;
     if (!el) return;
     const obs = new IntersectionObserver(
@@ -44,11 +44,11 @@ export function TemplateCard({
           obs.disconnect();
         }
       },
-      { rootMargin: "200px" }
+      { rootMargin: "250px 0px" }
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, [template.previewUrl, template.previewType]);
+  }, [template.previewUrl]);
 
   // Pause video if user prefers reduced motion
   useEffect(() => {
@@ -82,6 +82,7 @@ export function TemplateCard({
 
   // ── Desktop hover handlers: play with audio on hover, pause on mouse leave ──
   const handleMouseEnter = useCallback(() => {
+    setSrcLoaded(true);
     const v = videoRef.current;
     if (!v) return;
     setShowVolume(true);
@@ -190,11 +191,12 @@ export function TemplateCard({
         {/* Media Content */}
         {template.previewUrl ? (
           template.previewType === "video" ? (
-            <div className="relative w-full h-full bg-black">
+            <div className={cn("relative w-full h-full bg-gradient-to-br", template.accent || "bg-black")}>
               <video
                 ref={videoRef}
+                {...({ loading: "lazy" } as Record<string, unknown>)}
                 src={srcLoaded ? template.previewUrl : undefined}
-                poster={template.posterUrl || undefined}
+                poster={srcLoaded ? template.posterUrl || undefined : undefined}
                 loop
                 muted
                 playsInline
@@ -217,10 +219,12 @@ export function TemplateCard({
               </div>
             </div>
           ) : (
-            <div className="relative w-full h-full bg-black">
+            <div className={cn("relative w-full h-full bg-gradient-to-br", template.accent || "bg-black")}>
               <img
-                src={template.previewUrl}
+                src={srcLoaded ? template.previewUrl : undefined}
                 alt={`${template.name} mobile screenshot`}
+                width={324}
+                height={576}
                 className="w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"

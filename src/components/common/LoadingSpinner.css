@@ -1,0 +1,212 @@
+/* Custom properties for smooth conic-gradient arc sweep */
+@property --sw-arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --sw-arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --sw-dash-anim {
+  syntax: "*";
+  inherits: false;
+  initial-value: , sw-progress-dash 2.6s ease-in-out infinite;
+}
+
+.saywith-loader-root {
+  contain: layout style paint;
+}
+
+/* Hide native browser indeterminate progress bar styling */
+progress.saywith-progress-ring:indeterminate::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.saywith-progress-ring:indeterminate::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.saywith-progress-ring:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+/* Semantic indeterminate progress ring styled with conic-gradient trail */
+progress.saywith-progress-ring:indeterminate {
+  --_from: calc(90deg + var(--sw-arc-start, 0deg));
+  --_to: calc(90deg + var(--sw-arc-end, 158deg));
+  --size: 116px;
+  --thickness: 3.5px;
+  --spinner-color: #22d3ee;
+  --track-color: rgba(14, 165, 233, 0.16);
+  --spinner-duration: 1.45s;
+  --_used-spinner-duration: var(--spinner-duration);
+
+  position: relative;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  appearance: none;
+  background: conic-gradient(
+      from var(--_from),
+      #0095ff 0deg,
+      var(--spinner-color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--track-color);
+
+  animation:
+    sw-progress-spin var(--_used-spinner-duration) linear infinite
+    var(--sw-dash-anim, );
+}
+
+@supports (background-clip: border-area) {
+  progress.saywith-progress-ring:indeterminate {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+}
+
+@supports not (background-clip: border-area) {
+  progress.saywith-progress-ring:indeterminate {
+    --clip-boundary: calc(100% - var(--thickness));
+    -webkit-mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      #000 var(--clip-boundary)
+    );
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      #000 var(--clip-boundary)
+    );
+    border: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  progress.saywith-progress-ring:indeterminate {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.saywith-progress-ring:indeterminate {
+    --_used-spinner-duration: 6s;
+    --sw-dash-anim: ;
+    --sw-arc-end: 158deg;
+  }
+}
+
+/* Compositor-only keyframes */
+@keyframes sw-progress-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes sw-progress-dash {
+  from {
+    --sw-arc-start: 0deg;
+    --sw-arc-end: 8deg;
+  }
+  50% {
+    --sw-arc-start: 100deg;
+    --sw-arc-end: 348deg;
+  }
+  to {
+    --sw-arc-start: 360deg;
+    --sw-arc-end: 368deg;
+  }
+}
+
+@keyframes sw-nfc-ripple {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes sw-aura-breathe {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.65;
+  }
+}
+
+@keyframes sw-logo-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes sw-wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sw-shimmer-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+/* Opt-in decorative motion only when reduced motion is not requested */
+@media (prefers-reduced-motion: no-preference) {
+  .saywith-nfc-ripple {
+    animation: sw-nfc-ripple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .saywith-nfc-ripple-delayed {
+    animation: sw-nfc-ripple 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s infinite;
+  }
+
+  .saywith-aura-glow {
+    animation: sw-aura-breathe 3s ease-in-out infinite;
+  }
+
+  .saywith-logo-core {
+    animation: sw-logo-breathe 2.6s ease-in-out infinite;
+  }
+
+  .saywith-wave-bar {
+    animation: sw-wave-bar 1.1s ease-in-out infinite;
+  }
+
+  .saywith-shimmer-track {
+    animation: sw-shimmer-sweep 1.8s ease-in-out infinite;
+  }
+}

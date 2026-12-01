@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -34,19 +34,13 @@ import {
   type LucideIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription
-} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import {
   TEMPLATE_CATEGORIES,
   type TemplateItem
 } from "@/data/templateCatalog";
 import { TemplateCard } from "@/components/common/TemplateCard";
+import { TemplatePreviewModal } from "@/components/common/TemplatePreviewModal";
 import siteConfigDefault from "../../public/data/site-config.json";
 import templatesDefault from "../../public/data/templates.json";
 
@@ -191,27 +185,6 @@ export default function SayWithLandingPage() {
 
   // Full Screen Template Preview Lightbox Modal
   const [fullScreenTemplate, setFullScreenTemplate] = useState<TemplateItem | null>(null);
-  const modalVideoRef = useRef<HTMLVideoElement>(null);
-
-  // Frame-accurate custom loop duration for full-screen modal
-  useEffect(() => {
-    const v = modalVideoRef.current;
-    if (!v || !fullScreenTemplate) return;
-    const limit = fullScreenTemplate.durationMs
-      ? fullScreenTemplate.durationMs / 1000
-      : fullScreenTemplate.duration;
-    if (!limit || limit <= 0) return;
-
-    let animId: number;
-    const checkTime = () => {
-      if (v && !v.paused && v.currentTime >= limit) {
-        v.currentTime = 0;
-      }
-      animId = requestAnimationFrame(checkTime);
-    };
-    animId = requestAnimationFrame(checkTime);
-    return () => cancelAnimationFrame(animId);
-  }, [fullScreenTemplate]);
 
   // Runtime live fetch from public/data JSON files so edits in public/data update immediately
   useEffect(() => {
@@ -1703,114 +1676,12 @@ export default function SayWithLandingPage() {
       </main>
 
       {/* FULL SCREEN TEMPLATE PREVIEW MODAL */}
-      <Dialog open={!!fullScreenTemplate} onOpenChange={(open) => !open && setFullScreenTemplate(null)}>
-        <DialogContent className="sm:max-w-xl max-h-[100dvh] overflow-y-auto overscroll-contain bg-slate-950 border border-slate-800 p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:p-6 text-white rounded-3xl">
-          {fullScreenTemplate && (
-            <div>
-              <DialogHeader className="mb-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-white/10 text-primary">
-                      #{fullScreenTemplate.num}
-                    </span>
-                    <span className="text-xs uppercase tracking-wider text-slate-300">
-                      {fullScreenTemplate.category}
-                    </span>
-                  </div>
-                </div>
-                <DialogTitle className="text-2xl font-bold mt-2 text-white">
-                  {fullScreenTemplate.name}
-                </DialogTitle>
-                <DialogDescription className="text-xs text-slate-300 mt-1">
-                  {fullScreenTemplate.desc}
-                </DialogDescription>
-              </DialogHeader>
-
-              {/* Full Mobile Screen Frame */}
-              <div className="relative w-full aspect-[9/16] max-w-[340px] mx-auto rounded-[32px] bg-black border-[6px] border-slate-700 shadow-2xl overflow-hidden my-4">
-                {/* Speaker notch */}
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-16 h-3 bg-slate-900 rounded-full z-20" />
-
-                {fullScreenTemplate.previewUrl ? (
-                  fullScreenTemplate.previewType === "video" ? (
-                    <video
-                      ref={modalVideoRef}
-                      key={fullScreenTemplate.id}
-                      src={fullScreenTemplate.previewUrl}
-                      poster={fullScreenTemplate.posterUrl || undefined}
-                      controls
-                      autoPlay
-                      loop
-                      playsInline
-                      onTimeUpdate={(e) => {
-                        const limit = fullScreenTemplate.durationMs
-                          ? fullScreenTemplate.durationMs / 1000
-                          : fullScreenTemplate.duration;
-                        if (limit && limit > 0 && e.currentTarget.currentTime >= limit) {
-                          e.currentTarget.currentTime = 0;
-                        }
-                      }}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <img
-                      src={fullScreenTemplate.previewUrl}
-                      alt={`${fullScreenTemplate.name} full view`}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )
-                ) : (
-                  <div className={cn("w-full h-full p-6 pt-10 flex flex-col justify-between bg-gradient-to-br text-white", fullScreenTemplate.accent)}>
-                    <div className="flex justify-between items-center text-xs opacity-75">
-                      <span>9:41</span>
-                      <span className="font-mono">SayWith</span>
-                    </div>
-
-                    <div className="my-auto text-center p-4 rounded-2xl bg-black/30 backdrop-blur-md border border-white/10">
-                      <Sparkles className="w-8 h-8 mx-auto mb-2 text-white/90 animate-pulse" />
-                      <h4 className="font-headline font-bold text-xl">{fullScreenTemplate.name}</h4>
-                      <p className="text-xs text-white/80 mt-2 leading-relaxed">
-                        {fullScreenTemplate.desc}
-                      </p>
-                      <span className="inline-block mt-3 text-[10px] font-mono bg-white/20 px-2.5 py-1 rounded-full">
-                        Tag: {fullScreenTemplate.tag}
-                      </span>
-                    </div>
-
-                    <div className="text-center text-xs text-white/70">
-                      <span>Mobile Safari & Chrome Compatible</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Direct Order Link in Full Screen Modal */}
-              <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                <a
-                  href={getOrderLink(fullScreenTemplate)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full"
-                >
-                  <Button className="w-full gap-2 py-6 bg-primary text-white">
-                    <MessageCircle className="w-4 h-4" />
-                    Message to Order Template #{fullScreenTemplate.num}
-                  </Button>
-                </a>
-                <Button
-                  variant="outline"
-                  onClick={() => setFullScreenTemplate(null)}
-                  className="w-full sm:w-auto py-6 border-slate-700 text-slate-300 hover:bg-slate-800"
-                >
-                  Close Preview
-                </Button>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+      <TemplatePreviewModal
+        template={fullScreenTemplate}
+        templates={filteredTemplates}
+        onSelectTemplate={setFullScreenTemplate}
+        getOrderLink={(tpl) => getOrderLink(tpl)}
+      />
 
       {/* Footer */}
       <footer className="bg-secondary/60 py-12 border-t border-border/50">
