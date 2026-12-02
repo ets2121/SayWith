@@ -1,8 +1,9 @@
 
 import { NextRequest, NextResponse } from 'next/server';
-import { ref, get, update } from 'firebase/database';
-import { db } from '@/lib/firebase';
+import { getAdminDb } from '@/lib/firebaseAdmin';
 import { getSignedUrl } from '@/lib/r2';
+
+export const runtime = 'nodejs';
 
 async function refreshUrlIfNeeded(data: any, type: 'media' | 'audio', dbRef: any): Promise<boolean> {
     const now = new Date();
@@ -21,7 +22,7 @@ async function refreshUrlIfNeeded(data: any, type: 'media' | 'audio', dbRef: any
                 [expKey]: newExp.toISOString(),
             };
 
-            await update(dbRef, updates);
+            await dbRef.update(updates);
             
             data[urlKey] = newSignedUrl;
             data[expKey] = newExp.toISOString();
@@ -47,8 +48,8 @@ export async function GET(
   }
 
   try {
-    const saywithRef = ref(db, `Saywith/${id}`);
-    const snapshot = await get(saywithRef);
+    const saywithRef = getAdminDb().ref(`Saywith/${id}`);
+    const snapshot = await saywithRef.get();
 
     if (snapshot.exists()) {
       let data = snapshot.val();
