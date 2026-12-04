@@ -2,6 +2,7 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins, PT_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./video-cover.css";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
@@ -128,6 +129,7 @@ export default function RootLayout({
         <ServiceWorkerRegistration />
         {children}
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );
