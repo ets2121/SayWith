@@ -45,8 +45,8 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-// Fallback domain priority: CLI arg -> NEXT_PUBLIC_R2_DOMAIN -> R2_PUBLIC_DOMAIN -> check if R2_PUBLIC_URL is a public CDN
-let publicBaseUrl = customDomain || env.NEXT_PUBLIC_R2_DOMAIN || env.R2_PUBLIC_DOMAIN || '';
+// Fallback domain priority: CLI arg -> R2_PUBLIC_DOMAIN -> NEXT_PUBLIC_R2_DOMAIN -> check if R2_PUBLIC_URL is a public CDN
+let publicBaseUrl = customDomain || env.R2_PUBLIC_DOMAIN || env.NEXT_PUBLIC_R2_DOMAIN || '';
 
 // If R2_PUBLIC_URL contains r2.cloudflarestorage.com, that is the private S3 API endpoint, not a public browser CDN
 if (!publicBaseUrl && env.R2_PUBLIC_URL && !env.R2_PUBLIC_URL.includes('r2.cloudflarestorage.com')) {

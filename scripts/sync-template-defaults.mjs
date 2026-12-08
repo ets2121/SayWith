@@ -1,8 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getDatabase, ref, set } from 'firebase/database';
+import { cert, getApps, getApp, initializeApp } from 'firebase-admin/app';
+import { getDatabase } from 'firebase-admin/database';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,25 +30,58 @@ function loadEnv() {
   return env;
 }
 
-const env = loadEnv();
+const env = { ...loadEnv(), ...process.env };
+const databaseURL = env.FIREBASE_DATABASE_URL || env.NEXT_PUBLIC_FIREBASE_DATABASE_URL;
 
-const firebaseConfig = {
-  apiKey: env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  databaseURL: env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
-  projectId: env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
-};
-
-if (!firebaseConfig.databaseURL) {
-  console.error('Error: NEXT_PUBLIC_FIREBASE_DATABASE_URL is missing in environment files.');
+if (!databaseURL) {
+  console.error('Error: NEXT_PUBLIC_FIREBASE_DATABASE_URL (or FIREBASE_DATABASE_URL) is missing in environment files.');
   process.exit(1);
 }
 
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+function resolveServiceAccount() {
+  const rawJson = env.FIREBASE_SERVICE_ACCOUNT_KEY || env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (rawJson && rawJson.trim()) {
+    const trimmed = rawJson.trim().replace(/^["']|["']$/g, '');
+    const parsed = JSON.parse(trimmed.startsWith('{') ? trimmed : Buffer.from(trimmed, 'base64').toString('utf8'));
+    return {
+      projectId: parsed.project_id || parsed.projectId,
+      clientEmail: parsed.client_email || parsed.clientEmail,
+      privateKey: String(parsed.private_key || parsed.privateKey).replace(/\\n/g, '\n'),
+    };
+  }
+  const projectId = env.FIREBASE_PROJECT_ID || env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+  const clientEmail = env.FIREBASE_CLIENT_EMAIL;
+  const privateKey = env.FIREBASE_PRIVATE_KEY;
+  if (projectId && clientEmail && privateKey) {
+    return {
+      projectId: projectId.trim(),
+      clientEmail: clientEmail.trim(),
+      privateKey: privateKey.replace(/^["']|["']$/g, '').replace(/\\n/g, '\n'),
+    };
+  }
+  if (env.GOOGLE_APPLICATION_CREDENTIALS && fs.existsSync(env.GOOGLE_APPLICATION_CREDENTIALS)) {
+    const parsed = JSON.parse(fs.readFileSync(env.GOOGLE_APPLICATION_CREDENTIALS, 'utf8'));
+    return {
+      projectId: parsed.project_id,
+      clientEmail: parsed.client_email,
+      privateKey: String(parsed.private_key).replace(/\\n/g, '\n'),
+    };
+  }
+  return null;
+}
+
+const serviceAccount = resolveServiceAccount();
+if (!serviceAccount) {
+  console.error('Error: Firebase service account credentials missing in .env (FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY or FIREBASE_SERVICE_ACCOUNT_KEY).');
+  process.exit(1);
+}
+
+const app = !getApps().length
+  ? initializeApp({
+      credential: cert(serviceAccount),
+      databaseURL,
+    })
+  : getApp();
 const db = getDatabase(app);
 
 async function syncTemplateDefaults() {
@@ -82,12 +115,12 @@ async function syncTemplateDefaults() {
   }
 
   // 1. Write to template_defaults
-  const targetRef = ref(db, 'template_defaults');
-  await set(targetRef, enrichedDefaults);
+  const targetRef = db.ref('template_defaults');
+  await targetRef.set(enrichedDefaults);
 
   // 2. Write metadata
-  const metaRef = ref(db, 'template_defaults_meta');
-  await set(metaRef, {
+  const metaRef = db.ref('template_defaults_meta');
+  await metaRef.set({
     lastSyncedAt: syncTime,
     lastSyncedIso: new Date(syncTime).toISOString(),
     templateCount,
